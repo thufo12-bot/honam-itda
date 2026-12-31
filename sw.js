@@ -1,4 +1,4 @@
-const CACHE_NAME = "corp-itda-v2.21";
+const CACHE_NAME = "corp-itda-v2.22";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
