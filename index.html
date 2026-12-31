@@ -1,0 +1,4426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1A1F2C">
+  <meta name="apple-mobile-web-app-title" content="법인잇다">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <title>법인잇다 · 올바른 법인 가이드</title>
+  <style>
+    :root {
+      --navy: #1a1f2c;
+      --navy-deep: #0f131c;
+      --magenta: #c2006a;
+      --magenta-bright: #e6007e;
+      --pink: #fff0f7;
+      --pink-border: #f5b8d9;
+      --surface: #fff;
+      --background: #f5f6f8;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --ok: #0f766e;
+      --ok-bg: #ecfdf5;
+      --radius: 14px;
+      --nav-height: 64px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html {
+      scroll-padding-top: 64px;
+      scroll-padding-bottom: calc(var(--nav-height) + 24px);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    body {
+      margin: 0;
+      background: #e5e7eb;
+      color: var(--text);
+      font: 15px/1.55 "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    h3 { font-size: 16px; font-weight: 800; }
+    h4 { font-size: 15px; font-weight: 700; }
+    ul, ol { padding-left: 1.35em; margin: 8px 0; }
+    li + li { margin-top: 4px; }
+    button, input, textarea, select { font: inherit; -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a, summary, label { -webkit-tap-highlight-color: transparent; }
+    a { color: var(--magenta); }
+    input[type="search"]::-webkit-search-cancel-button,
+    input[type="search"]::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+    :focus-visible { outline: 3px solid #915de8; outline-offset: 2px; }
+    .shell {
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--background);
+      box-shadow: 0 0 28px rgba(15, 19, 28, 0.08);
+    }
+    /* 홈 허브 화면 (고객센터 앱 홈 스타일) */
+    #page-home {
+      margin: -16px -16px 0;
+    }
+    .home-hero {
+      position: relative;
+      flex: none;
+      overflow: hidden;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 46px;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(230, 0, 126, 0.44), transparent 46%),
+        radial-gradient(circle at 8% 82%, rgba(230, 0, 126, 0.28), transparent 46%),
+        radial-gradient(circle at 50% 42%, rgba(255, 79, 163, 0.14), transparent 52%),
+        linear-gradient(150deg, #0d1222 0%, #161428 52%, #2b0a23 100%);
+      color: #fff;
+      border-radius: 0 0 26px 26px;
+    }
+    .home-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .home-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .home-brand-icon {
+      flex: none;
+      display: block;
+      width: 30px;
+      height: 30px;
+    }
+    .home-brand-word {
+      display: inline-flex;
+      align-items: flex-start;
+      line-height: 1;
+      color: #fff;
+    }
+    .home-brand-word .u-plus {
+      color: #ff4fa3;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 0.9;
+      margin-left: 1px;
+      margin-top: -1px;
+    }
+    .home-ver {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 160, 208, 0.28);
+      color: #fce7f3;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .hero-banner-art {
+      margin: 12px auto 0;
+      max-width: 360px;
+      text-align: center;
+    }
+    .hero-banner-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .home-body {
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px;
+    }
+    .home-search-form {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: -25px;
+      padding: 6px 6px 6px 13px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(15, 19, 28, 0.10);
+    }
+    .home-search-form:focus-within {
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 3px rgba(194, 0, 106, 0.14), 0 6px 18px rgba(15, 19, 28, 0.08);
+    }
+    .home-search-icon {
+      flex: none;
+      display: block;
+      width: 19px;
+      height: 19px;
+    }
+    .home-search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      padding: 8px 0;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .home-search-input::placeholder { color: #6b7280; font-size: 14px; }
+    .search-clear-btn {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #e5e7eb;
+      color: #4b5563;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear-btn:active { background: #d1d5db; }
+    .search-clear-btn svg { display: block; width: 14px; height: 14px; }
+    .home-search-btn {
+      flex: none;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--pink);
+      color: var(--magenta);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .home-search-btn:active { background: #fce1ef; }
+    .home-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .home-chip {
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(15, 19, 28, 0.04);
+    }
+    .home-chip:active {
+      background: var(--pink);
+      border-color: var(--pink-border);
+      color: var(--magenta);
+    }
+    .home-panel {
+      margin-top: 14px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(15, 19, 28, 0.03);
+    }
+    .home-panel-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .home-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .home-quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 2px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .home-quick-btn:active { background: var(--background); }
+    .home-quick-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pink);
+      border: 1px solid #f7d6e6;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .home-quick-btn:active .home-quick-icon {
+      background: #fce1ef;
+      transform: scale(0.95);
+    }
+    .home-quick-icon svg {
+      display: block;
+      width: 22px;
+      height: 22px;
+    }
+    .home-notice {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--pink-border);
+      border-left: 3.5px solid var(--magenta);
+      border-radius: 10px;
+      background: var(--pink);
+      color: var(--text);
+      text-align: left;
+    }
+    .home-notice:active { background: #fce1ef; }
+    .home-notice-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .home-notice-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--magenta);
+    }
+    .home-notice-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .home-link-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .home-link-item {
+      width: 100%;
+      min-height: 56px;
+      padding: 11px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 11px;
+      border: 0;
+      border-top: 1px solid #eef0f4;
+      background: transparent;
+      color: var(--navy);
+      text-align: left;
+    }
+    .home-link-item:first-child { border-top: 0; padding-top: 4px; }
+    .home-link-item:last-child { padding-bottom: 2px; }
+    .home-link-item:active .home-link-title { color: var(--magenta); }
+    .home-link-icon {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #f2f4f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-link-icon.pink {
+      background: var(--pink);
+      border: 1px solid #f7d6e6;
+    }
+    .home-link-icon svg { display: block; width: 18px; height: 18px; }
+    .home-link-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .home-help-banner {
+      margin-top: 14px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fff, #fff8fc);
+      border: 1px solid var(--pink-border);
+    }
+    .home-help-banner h2 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .home-help-banner p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .home-help-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 11px;
+      flex-wrap: wrap;
+    }
+    .home-help-actions .btn-primary { flex: 1 1 180px; }
+    .home-help-actions .btn-sub { flex: 0 0 auto; }
+    .home-link-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .home-link-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .home-chevron {
+      flex: none;
+      display: block;
+      width: 18px;
+      height: 18px;
+    }
+    #install-guide { margin-top: 14px; }
+    .home-back-bar { margin-top: 14px; }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    /* 헤더 & 하단 탭 */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 54px;
+      padding: calc(9px + env(safe-area-inset-top, 0px)) 14px 9px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(15, 19, 28, 0.16);
+    }
+    .header-brand { display: flex; align-items: center; min-width: 0; flex: 1; }
+    .header-brand h1 {
+      font-size: 16.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-back-icon {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .header-back-icon:active { background: rgba(255, 255, 255, 0.22); }
+    .header-back-icon svg { display: block; width: 20px; height: 20px; }
+    .header-ver-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3f4f6;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    main {
+      padding: 16px 16px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom, 0px));
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    main > section:not([hidden]) {
+      animation: pageFadeIn 0.16s ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main > section:not([hidden]) { animation: none; }
+    }
+    .nav {
+      position: fixed;
+      z-index: 10;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 480px);
+      min-height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: #fff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15, 19, 28, 0.06);
+      transition: transform 0.18s ease;
+    }
+    body.keyboard-open .nav {
+      transform: translate(-50%, 110%);
+      pointer-events: none;
+    }
+    .nav button {
+      min-width: 0;
+      min-height: var(--nav-height);
+      padding: 6px 2px 7px;
+      background: #fff;
+      color: #6b7280;
+      border: 0;
+      border-top: 2.5px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav button svg {
+      display: block;
+      width: 21px;
+      height: 21px;
+      stroke: #6b7280;
+      transition: stroke 0.12s ease;
+    }
+    .nav button[aria-current="page"] {
+      border-top-color: var(--magenta);
+      color: var(--magenta);
+      font-weight: 800;
+    }
+    .nav button[aria-current="page"] svg {
+      stroke: #c2006a;
+    }
+    .float-back {
+      position: fixed; z-index: 12; left: 50%;
+      bottom: calc(var(--nav-height) + 12px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.97); color: #374151; font-size: 13.5px; font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15,19,28,0.16); cursor: pointer;
+    }
+    .float-back[hidden] { display: none; }
+    .float-back:active { background: #f3f4f6; }
+    .float-back svg { width: 16px; height: 16px; stroke: currentColor; }
+    body.keyboard-open .float-back { display: none; }
+    .back-to-list { margin-top: 12px; }
+    .notice-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15,19,28,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .notice-backdrop[hidden] { display: none; }
+    .notice-box { width: min(100%, 400px); max-height: 82vh; overflow-y: auto; background: #fff; border-radius: 18px; padding: 20px 18px 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.25); }
+    .notice-box h2 { margin: 0 0 4px; font-size: 18px; }
+    .notice-date { margin: 0 0 12px; color: #6b7280; font-size: 12.5px; }
+    .notice-box ul { margin: 0 0 14px; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+    .notice-box li { margin-bottom: 6px; }
+    .notice-actions { display: flex; gap: 8px; }
+    .notice-actions button { flex: 1; min-height: 44px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .notice-hide { background: #fff; border: 1px solid var(--border); color: #374151; }
+    .notice-close { background: var(--magenta); border: 0; color: #fff; }
+    .field-search-box { margin: 4px 0 12px; }
+    .field-search-row { display: flex; gap: 8px; align-items: center; }
+    .field-search-row .field { margin-top: 0; flex: 1; min-width: 0; }
+    .field-search-row .btn { flex: none; }
+    .fs-hide { display: none !important; }
+    mark.fs-mark { background: #fff3a3; color: inherit; padding: 0 1px; border-radius: 3px; box-shadow: 0 0 0 1px #f5e27a; }
+    .app-toast {
+      position: fixed;
+      z-index: 30;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 14px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 14px);
+      max-width: min(90vw, 380px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(26, 31, 44, 0.96);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(15, 19, 28, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+    .app-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .app-toast svg { display: block; width: 16px; height: 16px; flex: none; }
+    .guide-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .guide-input-wrap #guide-search {
+      padding-right: 38px;
+    }
+    .guide-input-wrap .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .help-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: var(--pink);
+      border: 1px solid var(--pink-border);
+    }
+    .help-top-bar-text {
+      min-width: 0;
+      font-size: 12.5px;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .help-top-bar-text strong { display: block; font-size: 13px; color: var(--magenta); }
+    .jump-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .btn-outline-magenta {
+      border-color: var(--magenta);
+      color: var(--magenta);
+      background: #fff;
+    }
+    .btn-outline-magenta:active { background: var(--pink); }
+    /* 공통 카드·컴포넌트 */
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pink);
+      border: 1px solid var(--pink-border);
+      color: var(--magenta);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-navy {
+      background: #eef0f4;
+      border-color: #d1d5db;
+      color: var(--navy);
+    }
+    .badge-ok {
+      background: var(--ok-bg);
+      border-color: #99f6e4;
+      color: var(--ok);
+    }
+    .card, details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .card { padding: 15px; margin-bottom: 12px; }
+    .card > * + * { margin-top: 8px; }
+    .topic { margin: 14px 0 6px; }
+    .description { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+    .fine-print { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn:active { background: #f3f4f6; }
+    .btn-primary {
+      background: var(--magenta);
+      color: #fff;
+      border-color: var(--magenta);
+    }
+    .btn-primary:active { background: #9f0056; }
+    .btn-sm {
+      min-height: 36px;
+      padding: 5px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .btn-header {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: #6b7280;
+      min-height: 38px;
+      padding: 6px 11px;
+      font-size: 13px;
+      flex: none;
+      white-space: nowrap;
+    }
+    .full { width: 100%; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .note {
+      margin: 10px 0;
+      padding: 9px 11px;
+      border-left: 3px solid var(--magenta);
+      background: var(--pink);
+      color: var(--text);
+      font-size: 13px;
+      border-radius: 0 8px 8px 0;
+    }
+    .empty-case-box {
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px dashed var(--pink-border);
+      background: #fff9fc;
+      border-radius: 10px;
+    }
+    .empty-case-box > * + * { margin-top: 6px; }
+    .inline-copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .copy-feedback {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ok);
+      min-height: 1.2em;
+    }
+    details { margin: 8px 0; scroll-margin-top: 68px; }
+    summary {
+      cursor: pointer;
+      padding: 12px;
+      min-height: 46px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "▾";
+      flex: none;
+      color: var(--muted);
+      font-size: 14px;
+      transition: transform 0.16s ease;
+    }
+    details[open] > summary::after { transform: rotate(180deg); color: var(--magenta); }
+    .summary-title { min-width: 0; flex: 1; }
+    .summary-meta {
+      flex: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-meta.done { color: var(--ok); }
+    .details-body { padding: 0 12px 12px; border-top: 1px solid #f3f4f6; padding-top: 10px; }
+    .details-body p + p { margin-top: 6px; }
+    .details-body details { background: #fafafa; }
+    .channel { margin-top: 8px; }
+    .field {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 11px;
+      min-height: 44px;
+      border: 1px solid #aeb3bc;
+      border-radius: 10px;
+      color: var(--text);
+      background: #fff;
+      font-size: 16px;
+    }
+    textarea.field { min-height: 220px; resize: vertical; line-height: 1.5; }
+    .status { min-height: 1.4em; font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .status.ok { color: var(--ok); font-weight: 700; }
+    .step-tag { color: var(--magenta); font-size: 12.5px; font-weight: 800; }
+    .metric + .metric { padding-top: 8px; border-top: 1px solid var(--border); }
+    /* 서류·CS 필터 & 검색 */
+    #page-guide .guide-search-box { min-width: 0; }
+    #page-guide .guide-search-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    #page-guide .guide-search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: stretch;
+      gap: 8px;
+    }
+    #page-guide #guide-search {
+      min-width: 0;
+      width: 100%;
+      min-height: 46px;
+      margin: 0;
+      padding: 8px 12px;
+      font-size: 16px;
+    }
+    #page-guide #guide-reset {
+      min-width: 68px;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-color: #aeb3bc;
+      white-space: nowrap;
+    }
+    #page-guide #guide-filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin: 12px 0 8px;
+    }
+    #page-guide #guide-filters .btn {
+      position: relative;
+      min-width: 0;
+      min-height: 46px;
+      padding: 6px 2px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    #page-guide #guide-filters .btn[aria-pressed="false"] {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    #page-guide #guide-filters .btn[aria-pressed="false"]:active {
+      background: #e5e7eb;
+      border-color: #6b7280;
+    }
+    #page-guide #guide-filters .btn[aria-pressed="true"],
+    .demo-options .btn[aria-pressed="true"],
+    .chip-group .btn[aria-pressed="true"] {
+      background: var(--magenta);
+      border-color: var(--magenta);
+      color: #fff;
+      font-weight: 800;
+    }
+    #page-guide #guide-filters .btn[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 16px;
+      height: 3px;
+      border-radius: 3px;
+      background: currentColor;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .cross-item {
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .cross-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    /* 첫 상담 & 체크리스트 */
+    #first-consult-entry { border-left: 4px solid var(--magenta); scroll-margin-top: 68px; }
+    #steps .card { scroll-margin-top: 68px; }
+    .return-home-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .demo-info {
+      background: var(--background);
+      padding: 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+    }
+    .demo-label { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    /* 문의 양식 폼 */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip-group .btn { min-height: 36px; padding: 5px 10px; font-size: 13px; border-radius: 999px; }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .svg-wrap {
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafafa;
+      padding: 8px;
+    }
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    /* 앱 푸터 */
+    .app-footer {
+      margin-top: 16px;
+      padding: 12px 4px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .app-footer strong { color: var(--navy); }
+    /* v1.2~v1.7 스타일: 읽기 전용 구비서류 카드, 실제 위임장 양식, 유치사례, Q&A, SOP 강화 */
+    .guide-summary-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef0f4;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .guide-summary-pill.cat-서류 { background: var(--pink); color: var(--magenta); border: 1px solid #f7d6e6; }
+    .guide-summary-pill.cat-CS { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .guide-summary-pill.cat-접근 { background: var(--ok-bg); color: var(--ok); border: 1px solid #99f6e4; }
+    .guide-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 8px;
+      border-top: 1px solid #f3f4f6;
+    }
+    .guide-bullets li {
+      position: relative;
+      padding: 8px 0 8px 16px;
+      margin: 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: var(--text);
+    }
+    .guide-bullets li:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .guide-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 16px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--magenta);
+    }
+    .note-strong {
+      margin: 12px 0 4px;
+      padding: 10px 12px;
+      border-left: 3.5px solid var(--magenta);
+      background: var(--pink);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.48;
+      border-radius: 0 10px 10px 0;
+    }
+    .note-strong::before {
+      content: "주의 · 강조  ";
+      display: inline-block;
+      color: var(--magenta);
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .sop-list {
+      margin: 8px 0 4px;
+      padding-left: 1.25em;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .sop-list li + li { margin-top: 5px; }
+    .sop-do-label {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #eef0f4;
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .case-card {
+      padding: 13px;
+      margin-top: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .case-card > * + * { margin-top: 7px; }
+    .case-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .case-count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .case-takeaway {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      color: var(--navy);
+    }
+    .case-takeaway strong { color: var(--magenta); }
+    .qna-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .qna-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0 10px;
+    }
+    .qna-chips .btn {
+      min-height: 32px;
+      padding: 3px 9px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+    .qna-chips .btn[aria-pressed="true"] {
+      background: var(--magenta);
+      border-color: var(--magenta);
+      color: #fff;
+      font-weight: 800;
+    }
+    .qna-item-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    /* v2.5 CS 카드 → 필수 서류 바로가기 */
+    .doc-link-box {
+      margin: 10px 0 4px;
+      padding: 10px 11px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 10px;
+    }
+    .doc-link-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 7px;
+    }
+    .doc-link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .doc-link-row .btn {
+      background: #fff;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+    .doc-link-row .btn:active { background: #dbeafe; }
+    /* 실제 위임장 양식 재현 (모바일 최적화) */
+    .poa-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .poa-toggle .btn {
+      min-height: 38px;
+      font-size: 13px;
+      padding: 5px 8px;
+    }
+    .poa-toggle .btn[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .poa-sheet {
+      background: #fff;
+      border: 1.5px solid #374151;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #111827;
+      box-shadow: 0 3px 10px rgba(15, 19, 28, 0.06);
+    }
+    .poa-sheet-head {
+      padding: 10px 12px 8px;
+      background: #f3f4f6;
+      border-bottom: 1.5px solid #374151;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .poa-sheet-head strong {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #111827;
+    }
+    .poa-sheet-head span {
+      font-size: 10.5px;
+      color: #4b5563;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .poa-pin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      margin-right: 3px;
+      border-radius: 50%;
+      background: var(--magenta);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .poa-row-checks {
+      padding: 7px 10px;
+      border-bottom: 1px solid #9ca3af;
+      background: #fafafa;
+      font-size: 11.5px;
+    }
+    .poa-row-checks strong {
+      display: inline-block;
+      margin-right: 6px;
+      color: #111827;
+    }
+    .poa-check-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      margin-top: 4px;
+    }
+    .poa-check-on {
+      color: var(--magenta);
+      font-weight: 800;
+    }
+    .poa-grid {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      border-bottom: 1px solid #6b7280;
+    }
+    .poa-grid:last-child { border-bottom: 0; }
+    .poa-side {
+      background: #374151;
+      color: #fff;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .poa-side.light { background: #6b7280; }
+    .poa-side small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-top: 2px;
+    }
+    .poa-fields { display: flex; flex-direction: column; }
+    .poa-field {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      border-bottom: 1px solid #d1d5db;
+      min-height: 30px;
+    }
+    .poa-field:last-child { border-bottom: 0; }
+    .poa-field-lbl {
+      background: #e5e7eb;
+      color: #1f2937;
+      padding: 5px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      line-height: 1.25;
+      border-right: 1px solid #d1d5db;
+    }
+    .poa-field-val {
+      padding: 5px 8px;
+      font-size: 11.5px;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      word-break: break-word;
+    }
+    .poa-field-val.sample {
+      color: var(--magenta);
+      font-weight: 700;
+      background: #fff9fc;
+    }
+    .poa-content-box {
+      padding: 9px 10px;
+      min-height: 60px;
+      font-size: 11.5px;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+    }
+    .poa-content-box.sample {
+      color: var(--magenta);
+      font-weight: 700;
+      background: #fff9fc;
+      line-height: 1.45;
+    }
+    .poa-notice-box {
+      padding: 8px 10px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #374151;
+      background: #f9fafb;
+    }
+    .poa-notice-box p + p { margin-top: 3px; }
+    .poa-notice-warn {
+      color: var(--magenta);
+      font-weight: 700;
+    }
+    .poa-consent-box {
+      padding: 8px 10px;
+      font-size: 10px;
+      line-height: 1.4;
+      color: #374151;
+    }
+    .poa-sign-bar {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .poa-sign-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      height: 28px;
+      padding: 0 7px;
+      border: 1px dashed #9ca3af;
+      border-radius: 4px;
+      color: #6b7280;
+      font-size: 10.5px;
+      background: #fff;
+    }
+    .poa-sign-box.sample {
+      border-color: var(--magenta);
+      background: var(--pink);
+      color: var(--magenta);
+      font-weight: 800;
+    }
+    .poa-footer {
+      padding: 10px 10px 9px;
+      background: #f3f4f6;
+      border-top: 1px solid #9ca3af;
+      font-size: 11px;
+    }
+    .poa-footer-stmt {
+      text-align: center;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .poa-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .poa-date { font-weight: 700; color: #374151; }
+    .poa-date.sample { color: var(--magenta); }
+    .poa-stamp-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 90px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1.5px dashed var(--magenta);
+      border-radius: 6px;
+      background: var(--pink);
+      color: var(--magenta);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .poa-copy-card {
+      margin-top: 8px;
+      padding: 9px 11px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .poa-copy-text {
+      min-width: 0;
+      font-size: 12.5px;
+      color: var(--navy);
+      line-height: 1.38;
+    }
+    .poa-copy-text strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--magenta);
+      margin-bottom: 1px;
+    }
+    .poa-gap-list {
+      margin: 8px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .poa-gap-list li {
+      padding: 8px 10px;
+      margin-top: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .poa-gap-list li strong { color: var(--navy); }
+    .poa-meta-cap {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .visit-order-list {
+      margin: 8px 0 10px;
+      padding-left: 1.35em;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .visit-order-list li + li { margin-top: 5px; }
+    /* v1.6 첫 화면 앱형 그리드 레이아웃 (스크롤 없이 한 화면에 정리) */
+    .home-hero.v15 {
+      padding: calc(13px + env(safe-area-inset-top, 0px)) 16px 38px;
+      border-radius: 0 0 24px 24px;
+    }
+    .home-hero.v15 .hero-banner-art {
+      margin: 6px auto 0;
+      max-width: 310px;
+    }
+    .home-search-form.v15 {
+      margin-top: -22px;
+      padding: 4px 5px 4px 12px;
+      border-radius: 13px;
+    }
+    .home-search-form.v15 .home-search-input {
+      padding: 6px 0;
+      font-size: 15px;
+    }
+    .home-search-form.v15 .home-search-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      font-size: 12.5px;
+    }
+    .home-chips.v15 {
+      margin-top: 8px;
+      gap: 5px;
+    }
+    .home-chips.v15 .home-chip {
+      min-height: 28px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+    }
+    .home-hub-card {
+      margin-top: 12px;
+      padding: 15px 10px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(15, 19, 28, 0.05);
+    }
+    .hub-top-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid #eef0f4;
+    }
+    .hub-top-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 2px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .hub-top-btn:active { background: var(--background); }
+    .hub-top-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #fff0f7, #ffe1f0);
+      border: 1px solid #f7cde2;
+      transition: transform 0.12s ease;
+    }
+    .hub-top-btn:active .hub-top-icon { transform: scale(0.94); }
+    .hub-top-icon svg { display: block; width: 24px; height: 24px; }
+    .hub-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px 6px;
+      padding-top: 13px;
+    }
+    .hub-sub-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 2px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .hub-sub-btn:active { background: var(--background); }
+    .hub-sub-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+    }
+    .hub-sub-icon.pink {
+      background: var(--pink);
+      border-color: #f7d6e6;
+    }
+    .hub-sub-icon svg { display: block; width: 20px; height: 20px; }
+    .home-banner-row {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(15, 19, 28, 0.03);
+    }
+    .home-banner-row:active { background: var(--pink); border-color: var(--pink-border); }
+    .home-banner-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .home-banner-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .home-banner-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 1px;
+    }
+    .home-banner-badge {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 1px solid var(--pink-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-banner-badge svg { display: block; width: 19px; height: 19px; }
+    .home-help-banner.v15 {
+      margin-top: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-radius: 14px;
+    }
+    .home-help-banner.v15 .home-help-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .home-help-banner.v15 h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .home-help-banner.v15 p {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+      line-height: 1.3;
+    }
+    .home-help-banner.v15 .btn {
+      flex: none;
+      min-height: 34px;
+      padding: 0 11px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .home-foot-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .home-foot-link {
+      background: none;
+      border: 0;
+      padding: 2px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--magenta);
+      text-decoration: underline;
+    }
+    @media (max-width: 350px) {
+      main { padding-left: 12px; padding-right: 12px; }
+      #page-home { margin-left: -12px; margin-right: -12px; }
+      .home-hero { padding-left: 14px; padding-right: 14px; }
+      .home-body { padding-left: 12px; padding-right: 12px; }
+      .home-panel { padding: 14px 12px; }
+      .home-quick-icon { width: 44px; height: 44px; }
+      .home-quick-btn { font-size: 11.5px; }
+      .home-search-input::placeholder { font-size: 13px; }
+      .nav button { font-size: 11px; }
+      .home-chip { font-size: 12px; padding: 4px 9px; }
+      #page-guide #guide-filters { gap: 4px; }
+      #page-guide #guide-filters .btn { font-size: 11.5px; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .poa-grid { grid-template-columns: 60px minmax(0, 1fr); }
+      .poa-field { grid-template-columns: 74px minmax(0, 1fr); }
+      .poa-field-lbl { font-size: 10px; padding: 4px 5px; }
+      .poa-field-val { font-size: 11px; padding: 4px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <noscript>이 앱을 이용하려면 브라우저에서 JavaScript를 허용해야 합니다.</noscript>
+  <div class="shell">
+    <div id="app">
+      <header id="app-header" class="header" hidden>
+        <div class="header-left">
+          <button id="header-back" type="button" class="header-back-icon" aria-label="홈으로 돌아가기" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div class="header-brand">
+            <h1 id="header-title">법인잇다</h1>
+          </div>
+        </div>
+        <span class="header-ver-pill">v2.21</span>
+      </header>
+      <main>
+        <section id="page-home" aria-labelledby="heading-home">
+          <div class="home-hero v15">
+            <div class="home-topbar">
+              <div class="home-brand" aria-label="LG U+">
+                <svg class="home-brand-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="uSmileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff5ca8"/>
+                      <stop offset="100%" stop-color="#e6007e"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="20" cy="20" r="18" fill="url(#uSmileGrad)"/>
+                  <circle cx="20" cy="20" r="14.8" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.9"/>
+                  <circle cx="14.5" cy="15.7" r="1.75" fill="#ffffff"/>
+                  <path d="M20.2 13.4v8.6h3.2" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12.1 24.4c2.2 4.6 13.6 4.6 15.8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="home-brand-word">LG U<span class="u-plus">+</span></span>
+              </div>
+              <span class="home-ver">v2.21</span>
+            </div>
+            <div class="hero-banner-art">
+              <h1 id="heading-home" class="sr-only" tabindex="-1">법인잇다. 올바른 법인 가이드</h1>
+              <svg class="hero-banner-svg" viewBox="0 0 360 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="법인잇다. 올바른 법인 가이드">
+                <defs>
+                  <linearGradient id="itdaArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#e6007e"/>
+                    <stop offset="28%" stop-color="#ff3b9a"/>
+                    <stop offset="50%" stop-color="#ffb8da"/>
+                    <stop offset="72%" stop-color="#ff3b9a"/>
+                    <stop offset="100%" stop-color="#e6007e"/>
+                  </linearGradient>
+                  <linearGradient id="itdaLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#e6007e" stop-opacity="0.25"/>
+                    <stop offset="28%" stop-color="#e6007e" stop-opacity="0.95"/>
+                    <stop offset="72%" stop-color="#ffd1e8" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#ffd1e8" stop-opacity="0.2"/>
+                  </linearGradient>
+                  <linearGradient id="itdaDotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff5ca8"/>
+                    <stop offset="100%" stop-color="#e6007e"/>
+                  </linearGradient>
+                </defs>
+                <!-- 메인 타이틀: 법·인·이·다 모두 동일한 크기(44px)로 통일 -->
+                <text x="92" y="54" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="800" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">법</text>
+                <text x="144" y="54" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="800" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">인</text>
+                <text x="196" y="54" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="800" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">이</text>
+                <text x="248" y="54" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="800" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">다</text>
+                <circle cx="282" cy="50" r="5.2" fill="url(#itdaDotGrad)"/>
+                <!-- '잇'의 ㅅ 받침을 지붕처럼 넓게 펼친 마젠타-핑크 글로우 아크 -->
+                <path d="M 48 92 C 118 89 170 77 196 58 C 222 77 274 89 312 92" fill="none" stroke="rgba(230, 0, 126, 0.34)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 48 92 C 118 89 170 77 196 58 C 222 77 274 89 312 92" fill="none" stroke="url(#itdaArcGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- 지붕 아래 수평 구분선 -->
+                <line x1="28" y1="98" x2="332" y2="98" stroke="url(#itdaLineGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- 지붕 아크와 구분선 아래에 들어가는 서브 카피 -->
+                <text x="180" y="121" text-anchor="middle" fill="#ffe6f2" font-size="15.5" font-weight="700" letter-spacing="0.8" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">" 올바른 법인 가이드 "</text>
+              </svg>
+            </div>
+          </div>
+          <div class="home-body">
+            <form id="home-search-form" class="home-search-form v15" role="search">
+              <svg class="home-search-icon" viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input id="home-search" class="home-search-input" type="search"
+                placeholder="서류·증설·보증보험·Q&amp;A 검색" autocomplete="off" enterkeyhint="search"
+                aria-label="서류·CS·사례·Q&amp;A 통합 검색">
+              <button id="home-search-clear" type="button" class="search-clear-btn" aria-label="검색어 지우기" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" id="home-search-btn" class="home-search-btn">검색</button>
+            </form>
+            <div class="home-chips v15" role="group" aria-label="추천 검색어">
+              <button type="button" class="home-chip" data-chip-query="대리인 위임장">#대리인 위임장</button>
+              <button type="button" class="home-chip" data-chip-query="SGI 보증보험">#SGI 보증보험</button>
+              <button type="button" class="home-chip" data-chip-query="회선 증설">#회선 증설</button>
+              <button type="button" class="home-chip" data-chip-query="법인폰 본인확인">#법인폰 본인확인</button>
+            </div>
+            <!-- 앱 스타일 통합 아이콘 카드 (상단 핵심 3개 + 하단 전체 기능 8개) -->
+            <div class="home-hub-card">
+              <div class="hub-top-grid">
+                <button type="button" class="hub-top-btn" data-home-action="docs">
+                  <span class="hub-top-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"></path>
+                      <path d="M14 2v5h5"></path>
+                      <line x1="9" y1="13" x2="15" y2="13"></line>
+                      <line x1="9" y1="17" x2="13" y2="17"></line>
+                    </svg>
+                  </span>
+                  <span>필수 서류</span>
+                </button>
+                <button type="button" class="hub-top-btn" data-home-action="cs">
+                  <span class="hub-top-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                  </span>
+                  <span>CS 확인</span>
+                </button>
+                <button type="button" class="hub-top-btn" data-home-action="ucube">
+                  <span class="hub-top-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                      <path d="M8 21h8"></path>
+                      <path d="M12 17v4"></path>
+                      <path d="m7 10 2 2 4-4"></path>
+                    </svg>
+                  </span>
+                  <span>U CUBE 가이드</span>
+                </button>
+              </div>
+              <div class="hub-sub-grid">
+                <button type="button" class="hub-sub-btn" data-home-action="poa">
+                  <span class="hub-sub-icon pink" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"></path>
+                      <path d="M14 2v5h5"></path>
+                      <path d="m9 15 2 2 4-4"></path>
+                    </svg>
+                  </span>
+                  <span>위임장 양식</span>
+                </button>
+                <button type="button" class="hub-sub-btn" data-home-action="qna">
+                  <span class="hub-sub-icon pink" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M9.4 9.5a2.6 2.6 0 0 1 5.1.8c0 1.8-2.5 2.2-2.5 3.7"></path>
+                      <line x1="12" y1="17.2" x2="12.01" y2="17.2"></line>
+                    </svg>
+                  </span>
+                  <span>Q&amp;A</span>
+                </button>
+                <button type="button" class="hub-sub-btn" data-home-action="faq">
+                  <span class="hub-sub-icon pink" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="13" y2="13"></line></svg>
+                  </span>
+                  <span>FAQ</span>
+                </button>
+                <button type="button" class="hub-sub-btn" data-home-action="steps">
+                  <span class="hub-sub-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="8" y1="6" x2="21" y2="6"></line>
+                      <line x1="8" y1="12" x2="21" y2="12"></line>
+                      <line x1="8" y1="18" x2="21" y2="18"></line>
+                      <circle cx="4" cy="6" r="1"></circle>
+                      <circle cx="4" cy="12" r="1"></circle>
+                      <circle cx="4" cy="18" r="1"></circle>
+                    </svg>
+                  </span>
+                  <span>상담 SOP</span>
+                </button>
+              </div>
+            </div>
+            <!-- 하단 공지/상담 바 (아파트앱 하단 카드 구조) -->
+            <button type="button" class="home-banner-row" data-home-action="notice">
+              <span class="home-banner-text">
+                <span class="home-banner-sub">인감증명서 60일 · 위임장 작성일 포함 7일</span>
+                <span class="home-banner-title">접수 전 필수 서류 기준 바로 확인</span>
+              </span>
+              <span class="home-banner-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+            </button>
+            <div id="home-help-banner" class="home-help-banner v15">
+              <div class="home-help-text">
+                <h2>서류·증설 조건이 헷갈리시나요?</h2>
+                <p>참여코드로 오픈채팅 문의방에 질문해 주세요.</p>
+              </div>
+              <a id="home-openchat-link" class="btn btn-primary btn-sm" href="https://open.kakao.com/o/g9XQPx3i" target="_blank" rel="noopener noreferrer">문의방 열기</a>
+            </div>
+            <div class="home-foot-meta">
+              <span><strong>v2.21</strong> · 기준일 2026.12.31</span>
+              <button type="button" class="home-foot-link" id="open-install-guide">홈 화면 추가 방법</button>
+            </div>
+            <p class="home-foot-contact" style="margin:6px 0 0;text-align:center;font-size:11px;color:#8a94a6;line-height:1.4;">오류 및 문의 · 호남영업역량강화팀 김지수</p>
+          </div>
+        </section>
+        <section id="page-steps" aria-labelledby="heading-steps" hidden>
+          <h2 id="heading-steps" class="sr-only" tabindex="-1">상담 SOP (5단계)</h2>
+          <div class="meta-strip">
+            <span class="badge">v1.7 증설 기준 반영</span>
+            <span class="badge badge-navy">기준일 2026.12.31</span>
+            <span>증설 · SGI 보증보험 · 본인인증 반영</span>
+          </div>
+          <p class="description">발굴부터 사후관리까지 아래 표준 절차(SOP) 순서대로 확인하세요. 세부 운영 기준은 접수 전 공식 채널에서 재확인합니다.</p>
+          <div id="steps"></div>
+          <article class="card" id="first-consult-entry">
+            <h3>첫 법인상담 체험</h3>
+            <p>여수 현장업체의 업무폰 증설 예시로, 첫 질문부터 방문 준비와 문의 복사까지 한 번에 따라가 볼 수 있습니다.</p>
+            <button id="first-consult" type="button" class="btn btn-primary full">첫 상담 시작</button>
+          </article>
+          <div class="card">
+            <h3>영업보조지표</h3>
+            <p class="description">앱에서 실적을 별도 입력받지 않습니다. 기존 주간 보고에 아래 기준을 활용하세요.</p>
+            <p class="metric"><strong>접촉:</strong> 법인 담당자와 실제로 연락하거나 만난 건</p>
+            <p class="metric"><strong>후속 약속:</strong> 다음 연락이나 방문 날짜를 정한 건</p>
+            <p class="metric"><strong>견적:</strong> 회선·단말 등 조건을 확인해 제안한 건</p>
+            <p class="metric"><strong>유치:</strong> 실제 개통을 확인한 건</p>
+          </div>
+          <div class="home-back-bar">
+            <button type="button" class="btn full" data-nav="home">← 홈으로 돌아가기</button>
+          </div>
+        </section>
+        <section id="page-guide" aria-labelledby="heading-guide" hidden>
+          <h2 id="heading-guide" class="sr-only" tabindex="-1">서류·CS 통합 검색</h2>
+          <div class="meta-strip">
+            <span class="badge">간편 확인형</span>
+            <span>기준일 2026.12.31 · 탭하여 바로 확인</span>
+          </div>
+          <div class="guide-search-box">
+            <label class="guide-search-label sr-only" for="guide-search">통합 검색</label>
+            <div class="guide-search-row">
+              <div class="guide-input-wrap">
+                <input id="guide-search" class="field" type="search"
+                  placeholder="예: 대리인, SGI, 증설, 본인확인" autocomplete="off" enterkeyhint="search">
+                <button id="guide-search-clear" type="button" class="search-clear-btn" aria-label="검색어 지우기" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+              <button id="guide-reset" class="btn" type="button"
+                aria-label="검색어 및 분류 초기화">초기화</button>
+            </div>
+          </div>
+          <div id="guide-filters" role="group" aria-label="가이드 분류"></div>
+          <p id="guide-status" class="status" role="status"></p>
+          <div id="guide-results"></div>
+          <div id="guide-cross-results"></div>
+          <footer class="app-footer">
+            서류 유효기간·증설 기준은 가이드 기준일(2026.12.31) 기준이며, 실제 접수 전 최신 기준을 확인하세요.
+          </footer>
+        </section>
+        <section id="page-field" aria-labelledby="heading-field" hidden>
+          <h2 id="heading-field" class="sr-only" tabindex="-1">실전 가이드</h2>
+          <p class="description">회선 증설 A to Z, 현장 직원 Q&amp;A, 실제 위임장 작성법, 업종 첫 멘트와 상담 준비 가이드를 확인하세요.</p>
+          <div class="field-search-box">
+            <label class="sr-only" for="field-search">실전 가이드 검색</label>
+            <div class="field-search-row">
+              <input id="field-search" class="field" type="search" placeholder="예: 증설, 결재선, 위임장, F5, 보증보험" autocomplete="off" enterkeyhint="search">
+              <button id="field-search-reset" class="btn" type="button">초기화</button>
+            </div>
+            <p id="field-search-status" class="status" aria-live="polite"></p>
+          </div>
+          <div id="field-content"></div>
+          <footer class="app-footer">
+            실제 고객사명·개인정보·신분증·인감 사진은 앱과 오픈채팅방에 올리지 마세요.
+          </footer>
+        </section>
+        <section id="page-cases" aria-labelledby="heading-cases" hidden>
+          <h2 id="heading-cases" class="sr-only" tabindex="-1">유치 사례</h2>
+          <p class="description">실제 법인 유치 사례에서 확인된 접근 과정·고객 니즈·제안 내용과 현장 포인트를 모았습니다.</p>
+          <div id="cases-content"></div>
+          <footer class="app-footer">
+            실제 고객사명·개인정보·신분증·인감 사진은 앱과 오픈채팅방에 올리지 마세요.
+          </footer>
+        </section>
+        <section id="page-help" aria-labelledby="heading-help" hidden>
+          <h2 id="heading-help" class="sr-only" tabindex="-1">문의하기</h2>
+          <p class="description">항목을 고르면 문의·제보 문구가 자동 완성되며, 직접 수정한 뒤 복사할 수 있습니다.</p>
+          <div id="help-content"></div>
+        </section>
+      </main>
+      <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-atomic="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="app-toast-text">복사했습니다.</span>
+      </div>
+      <div id="notice-popup" class="notice-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="notice-title">
+        <div class="notice-box">
+          <h2 id="notice-title">v2.21 업데이트 안내</h2>
+          <p class="notice-date">기준일 2026.12.31</p>
+          <ul>
+            <li><strong>v2.21 코드 정리</strong>: 기준일 2026.12.31 통일, PWA 자동 업데이트(sw.js) 연결 복원, 유치 사례 렌더링 분리</li>
+            <li><strong>홈·서류 검색 결과 강조</strong>: 검색어를 연노랑으로 표시, 홈에서 검색한 뒤 검색어를 지우면 홈 화면으로 복원</li>
+            <li><strong>홈 메뉴 재배치</strong>: 필수 서류 · CS 확인 · U CUBE 가이드 / 위임장 양식 · Q&amp;A · FAQ · 상담 SOP</li>
+            <li><strong>실전 가이드 검색</strong> 추가: '증설', '결재선', 'F5' 등 일부 단어로 해당 항목만 표시, 검색어는 <strong>연노랑으로 강조</strong>되고 지우면 검색 전 화면으로 복원</li>
+            <li><strong>U CUBE 가이드</strong> 신설: 가입정보조회, F4 사전조회, F5 요금 조회·납부, 명의변경 등 7개 항목</li>
+            <li><strong>결재선 정정</strong>: 직영점 누적 10회선 이상은 담당RM → 영업팀회계 순차 합의</li>
+            <li><strong>유치 사례</strong>를 하단 메뉴로 분리</li>
+            <li><strong>검색 개선</strong>: '서류', '위임장' 같은 일부 단어로도 검색</li>
+            <li>CS 항목에서 <strong>필수서류로 바로 이동</strong></li>
+            <li>하단 가운데 <strong>뒤로가기</strong> 버튼, 가이드별 <strong>목록으로 돌아가기</strong> 버튼 추가</li>
+          </ul>
+          <div class="notice-actions">
+            <button type="button" class="notice-hide" data-notice="hide">다시 보지 않기</button>
+            <button type="button" class="notice-close" data-notice="close">확인</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="float-back" class="float-back" hidden aria-label="이전 화면으로 돌아가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        <span>뒤로가기</span>
+      </button>
+      <nav class="nav" aria-label="하단 메뉴">
+        <button type="button" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c2006a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+          <span>홈</span>
+        </button>
+        <button type="button" data-nav="guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>서류·CS</span>
+        </button>
+        <button type="button" data-nav="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>실전 가이드</span>
+        </button>
+        <button type="button" data-nav="cases">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"></path>
+          </svg>
+          <span>유치 사례</span>
+        </button>
+        <button type="button" data-nav="help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 14v-3a8 8 0 0 1 16 0v3"></path>
+            <path d="M2 14a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a2 2 0 0 1-2-2z"></path>
+            <path d="M18 13a1 1 0 0 1 1-1h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1a1 1 0 0 1-1-1z"></path>
+            <path d="M19 18a4 4 0 0 1-4 4h-3"></path>
+          </svg>
+          <span>문의</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+  <script>
+    "use strict";
+    const APP_CONFIG = {
+      version: "v2.21",
+      updatedAt: "2026.12.31",
+      qnaUpdatedAt: "2026.12.31",
+      supportLabel: "비공개 오픈채팅 문의방 열기",
+      supportUrl: "https://open.kakao.com/o/g9XQPx3i"
+    };
+    const GUIDE_DATA = [
+      {
+        id: 1,
+        category: "서류",
+        pill: "60일",
+        title: "본점 대표자 방문 시 필수 서류",
+        summary: "법인 개통·해지·유심교체·회선 증설에 공통 적용합니다.",
+        items: [
+          "대표자 신분증",
+          "사업자등록증 사본",
+          "법인 인감증명서 (발급 후 60일 이내)"
+        ],
+        caution: "서류 누락이나 발급 기한 경과 시 먼저 보완을 안내하세요. 명의변경은 4·5번 카드의 별도 증빙을 확인하세요."
+      },
+      {
+        id: 2,
+        category: "서류",
+        pill: "60일 · 7일",
+        title: "본점 대리인 방문 시 필수 서류",
+        summary: "기본 구비서류에 법인 인감날인 위임장이 추가됩니다.",
+        items: [
+          "방문 대리인 신분증",
+          "사업자등록증 사본",
+          "법인 인감증명서 (발급 후 60일 이내)",
+          "법인 인감을 날인한 위임장 (작성일 포함 7일 이내)",
+          "인감증명서의 인감과 위임장 날인 일치 여부 확인"
+        ],
+        caution: "위임장 누락, 작성일 포함 7일 경과, 인감 불일치가 있으면 접수 전에 보완을 안내하세요."
+      },
+      {
+        id: 3,
+        category: "서류",
+        pill: "본점+지점",
+        title: "지점 방문 업무 필수 서류",
+        summary: "지점 대표자와 대리인 모두 본점 서류를 함께 준비합니다.",
+        items: [
+          "방문인 신분증",
+          "본점 사업자등록증 사본",
+          "지점 사업자등록증 사본",
+          "본점 법인 인감증명서 (발급 후 60일 이내)",
+          "본점 법인 인감을 날인한 위임장 (작성일 포함 7일 이내)"
+        ],
+        caution: "지점 사업자등록증만으로는 충분하지 않습니다. 지점 대표자가 방문해도 본점 위임장과 본점 인감서류를 반드시 확인하세요."
+      },
+      {
+        id: 4,
+        category: "서류",
+        pill: "추가 증빙",
+        title: "법인 명의변경 추가 증빙서류",
+        summary: "기존·신규 명의의 기본서류와 변경 사유별 증빙을 확인합니다.",
+        items: [
+          "기존 명의와 신규 명의 각각의 방문인 유형에 맞는 기본서류",
+          "합병·사업 양수도: 인수합병서, 사업 양수도 계약서, 사업 분할 계약서 등 해당 증빙 중 1종",
+          "계열사·지점 이동: 법인등기사항전부증명서, 이사회 의사록, 계열사 관계 확인 문서 중 해당 증빙 1종",
+          "입·퇴사: 재직증명서, 퇴직증명서, 경력증명서, 사실증명 중 해당 증빙 1종",
+          "명의 유형에 맞는 제3기관 증빙은 5번 카드에서 확인"
+        ],
+        caution: "사업 양수도, 계열사 이동, 입·퇴사에 따른 명의변경은 변경 사유 증빙과 제3기관 증빙(5번)을 모두 확인하세요."
+      },
+      {
+        id: 5,
+        category: "서류",
+        pill: "7·60·90일",
+        title: "제3기관 증빙서류 확인",
+        summary: "명의 유형에 따라 필요한 증빙과 기한이 다릅니다.",
+        items: [
+          "법인등록번호가 있는 일반 법인: 인감날인 위임장(7일 이내) 및 법인 인감증명서(60일 이내)",
+          "법인등록번호가 없는 국가·공공기관·지자체: 위임공문서(7일 이내)",
+          "개인·개인사업자·비영리단체: 건강보험 자격득실확인서, 국민연금 또는 건강보험료 납부확인서, 납부내역증명, 사실증명 중 해당 서류 1종(90일 이내)"
+        ],
+        caution: "7일·60일·90일 기준을 모든 서류에 공통 적용하지 말고, 명의 유형별 기한을 구분해 안내하세요."
+      },
+      {
+        id: 6,
+        category: "접근",
+        pill: "사전 확인",
+        title: "법인 고객 방문 전 사전 확인",
+        summary: "업무 유형과 방문인을 먼저 확인한 뒤 서류와 일정을 안내합니다.",
+        items: [
+          "개통·해지·유심교체·회선 증설·명의변경 중 요청 업무 확인",
+          "본점 업무인지 지점 업무인지 확인",
+          "대표자 본인 방문인지 대리인 방문인지 확인",
+          "업무와 방문인 유형에 맞는 구비서류와 준비물 안내",
+          "처리 가능한 매장과 방문 일정을 확인하고 필요 시 예약 안내"
+        ],
+        caution: "매장에서 처리할 수 없는 업무는 확답하지 말고 승인된 공식 문의 채널로 안내하세요."
+      },
+      {
+        id: 7,
+        category: "CS",
+        pill: "반려 예방",
+        title: "인감 및 위임장 반려 예방",
+        summary: "서류 누락, 기한 경과, 인감 불일치, 날인 상태를 확인합니다.",
+        items: [
+          "업무와 방문인 유형에 필요한 서류가 모두 있는지 확인",
+          "법인 인감증명서가 발급 후 60일 이내 원본인지 확인 (사본·팩스본 불가)",
+          "법인 인감날인 위임장이 작성일 포함 7일 이내인지 확인 (주말 포함 · 당일 한정 문구 기재 시 당일만 유효)",
+          "인감증명서 인감과 위임장 날인을 나란히 대조 — 다르면 사용인감계 등 보완 필요",
+          "날인이 흐리거나 번져 식별하기 어려운지, 신분증이 편집본이 아닌지 확인"
+        ],
+        caution: "도장이 같은 줄 알고 개통했다가 비정상 처리되어 사용인감계를 추가로 받은 사례가 있습니다. 일반 법인은 본인 서명·본인서명사실확인서 대체 문구에 유의하고, 불일치·식별 불가 시 접수 전에 보완을 안내하세요."
+      },
+      {
+        id: 8,
+        category: "CS",
+        pill: "4회선부터 품의",
+        title: "법인 회선 증설 · 보증보험 확인",
+        summary: "기본 3회선, 4회선부터는 증설 통신지(품의) 승인 후 요청 매장에서 개통합니다. (2026년 기준)",
+        items: [
+          "설립 6개월 미만 법인: 1회선만 가능 · 증설 불가 (대기업 계열사·공공기관·특수법인·자사 대리점 제외)",
+          "설립 6개월 이상: 기본 3회선 → 누적 4~9회선 / 10회선 이상은 증설 통신지 결재 필요",
+          "연체가 있으면 1회선도 개통 불가 · 사전조회 '보증보험 가능 회선수'만큼만 증설",
+          "보증보험 가입 기준: 신설법인(설립 6개월 이내) 2회선부터 · 일반법인(6개월 초과) 5회선부터 · 공공기관·상장법인·대기업 및 계열사는 원칙적으로 면제",
+          "승인 후 요청 기간(최대 7일) 안에 요청 매장 코드에서만 개통 · 보증보험료는 개통 시 결제창에서 법인카드 결제 (회선당 일반 요금제 44,660원 · 데이터 전용 11,165원, U CUBE 팝업 금액 최종 확인)"
+        ],
+        caution: "통신지 승인까지 기간이 걸린다는 점을 고객에게 먼저 안내하고, 승인 전 당일 개통을 약속하지 마세요. 진행 순서·유큐브 경로·결재선은 '증설 A to Z'에서 확인하세요."
+      },
+      {
+        id: 9,
+        category: "CS",
+        pill: "세금계산서",
+        title: "법인 단말기 세금계산서 안내",
+        summary: "단말기 할부 납부와 세금계산서 발행 방식은 구분합니다.",
+        items: [
+          "개통 전 단말기 세금계산서 발급 필요 여부 확인",
+          "할부 구매 시에도 할부원금 전액이 세금계산서에 한 번 반영된다는 점 안내",
+          "파트너 매장에서 개통한 건은 필요한 경우 별도 발급 절차 안내"
+        ],
+        caution: "할부금을 매월 낸다고 해서 세금계산서가 매월 분할 발행된다고 안내하지 마세요."
+      },
+      {
+        id: 10,
+        category: "CS",
+        pill: "CS 접수",
+        title: "유심교체 및 법인 CS 접수",
+        summary: "유심교체 준비물과 업무별 처리 가능 채널을 확인합니다.",
+        items: [
+          "유심교체 시 유심과 단말기 모두 지참 안내",
+          "방문인 유형에 맞는 기본 구비서류 확인",
+          "법인 개통·해지·유심교체·증설·명의변경은 방문 전 해당 매장 처리 가능 여부 확인",
+          "법인폰 본인확인은 직영점 직접 처리 범위 또는 고객센터 홈페이지 신청 안내·지원으로 구분"
+        ],
+        caution: "매장에서 직접 처리할 수 없는 업무는 승인된 공식 접수 경로를 안내하세요."
+      },
+      {
+        id: 11,
+        category: "CS",
+        pill: "본인인증",
+        title: "법인폰 본인확인 서비스",
+        summary: "직영점 처리 범위와 대표자·관리자 홈페이지 직접 인증 절차를 구분합니다.",
+        items: [
+          "고객의 본인인증 이용 목적, 직영점 처리 가능 범위, 관리자 계정 등록 여부 사전 확인",
+          "법인 대표자·관리자의 고객센터 홈페이지 직접 인증 경로와 관리자 승인 절차 사전 안내",
+          "관리자 신청 준비물: 법인 공동인증서, 관리자 신분증 사본, 관리자 재직증명서(발급 후 7일 이내)",
+          "실사용자 신청 준비물: 실사용자 신분증 사본, 재직증명서(발급 후 7일 이내), 인증에 사용할 휴대전화",
+          "실사용자 신청 후 법인 관리자 승인이 완료되어야 이용 가능"
+        ],
+        caution: "개통만으로 본인확인 서비스가 자동 활성화되지 않습니다. 관리자 계정이 없으면 먼저 등록해야 하며, 최신 홈페이지 화면·직영점 처리 범위는 공식 채널에서 재확인하세요."
+      },
+      {
+        id: 12,
+        category: "접근",
+        pill: "사후관리",
+        title: "법인 고객 사후관리",
+        summary: "처리 결과와 공식 연락 경로를 안내하고 지속적인 CS 지원으로 재가입을 연결합니다.",
+        items: [
+          "업무 처리 결과와 남은 절차 안내",
+          "후속 연락 목적과 공식 연락 경로 확인 (예: 다음 업무·담당 역할·확인 일정 합의)",
+          "업무 완료 후 불편사항과 법인 CS 추가 지원 필요 여부 확인",
+          "추가 개통·회선 증설·명의변경 시 방문 전 필요서류 사전 안내",
+          "고객 정보는 승인된 업무 채널과 사내 개인정보 보호 기준에 따라 처리"
+        ],
+        caution: "이 앱과 오픈채팅방에는 실제 고객사명·연락처·명함 이미지·신분증·상담 기록을 절대 입력하거나 저장하지 마세요."
+      }
+    ];
+    // ★ v2.5 CS 카드 → 필수 서류 바로가기 (카드 번호: 상자 제목)
+    const DOC_LINK_CARDS = {
+      7: "위임장·인감 확인",
+      8: "회선 증설",
+      10: "유심교체·CS 접수"
+    };
+    const DOC_LINK_TARGETS = [
+      [1, "본점 대표자 방문"],
+      [2, "본점 대리인 방문"],
+      [3, "지점 방문"]
+    ];
+    const CASE_REPORT_TEMPLATE = [
+      "[소규모 법인 첫 유치 사례 공유 (익명)]",
+      "업종 / 지역: [예: 주류 유통 / 광주 북구]",
+      "접근 경로: [예: 명함 전달 후 재방문 / 기존 지인 소개]",
+      "고객의 업무 불편: [예: 담당자 개인번호 노출, 인수인계 공백]",
+      "실제 제안 내용: [예: 업무용 공용폰 1회선 증설]",
+      "고객 반응 / 결과: [예: 개통 완료, 추후 1회선 추가 검토]",
+      "※ 고객사명·담당자명·전화번호·회선번호는 절대 기재하지 않습니다."
+    ].join("\n");
+    const QNA_REPORT_TEMPLATE = [
+      "[현장 직원 Q&A 업데이트 제보]",
+      "분류: [증설·보증보험 / 본인인증 / 경쟁사·요금 / 위임장·서류 / 기타]",
+      "상황 / 질문: [예: SGI 보증보험 심사 기간을 고객이 물어보십니다]",
+      "확인한 답변 / 경험: [미확인이면 '확인 요청'으로 기재]",
+      "참고 시점 / 지역(선택): [예: 2026.12 / 광주]",
+      "※ 고객사명·담당자명·전화번호·회선번호·서류 사진은 절대 기재하지 않습니다."
+    ].join("\n");
+    const POA_WORK_SNIPPETS = [
+      ["신규 개통", "법인 휴대폰 신규 개통 [ ]회선 신청 및 관련 업무 일체"],
+      ["회선 증설", "법인 휴대폰 회선 증설 [ ]회선 신청·개통 및 관련 업무 일체"],
+      ["명의변경", "법인 명의변경 신청 (대상 번호: 010-____-____) 및 관련 업무 일체"],
+      ["유심교체", "법인 휴대폰 유심교체 (대상 번호: 010-____-____) 및 관련 업무 일체"]
+    ];
+    // ★ Q&A 지속 업데이트 영역: 아래 배열에 항목을 추가하면 화면과 통합 검색에 자동 반영됩니다.
+    const FIELD_QNA = [
+      {
+        id: "q1",
+        category: "증설·보증보험",
+        updatedAt: "2026.12.31",
+        question: "회선 증설은 몇 회선까지, 어떤 절차로 가능한가요?",
+        answer: "설립 6개월 이상 법인은 기본 3회선까지 개통할 수 있고, 4회선부터는 증설 통신지(품의) 승인이 필요합니다(누적 4~9회선 / 10회선 이상 결재선 구분). 증설 수량은 유큐브 사전조회의 '보증보험 가능 회선수' 범위 안에서만 가능하고, 설립 6개월 미만 법인은 1회선만 가능합니다. 승인 후 요청 기간(최대 7일) 안에 요청 매장 코드에서 개통하세요. (2026년 기준 통신지 결재선 양식)",
+        tag: "결재선 양식 반영"
+      },
+      {
+        id: "q2",
+        category: "증설·보증보험",
+        updatedAt: "2026.12.31",
+        question: "법인요금보증보험(SGI)은 누가, 어떻게, 얼마나 내나요?",
+        answer: "가입 기준은 신설법인(설립 6개월 이내) 2회선부터, 일반법인(설립 6개월 초과) 5회선부터이며, 공공기관·상장법인·대기업 및 계열사는 원칙적으로 면제입니다. 보증보험료는 고객이 따로 가입해 오는 것이 아니라, 개통 중 결제창이 뜨면 고객사 법인카드로 결제하고 영수증을 전달합니다. 금액은 회선당 일반 요금제 44,660원, 데이터 전용 요금제 11,165원(보험 유효기간 24개월, 2025.12.01 인하 기준)이며, 실제 금액은 개통 시 U CUBE 팝업에서 최종 확인합니다. 한도를 넘는 회선은 고객이 서울보증보험(1670-7000)에 직접 심사를 요청해야 하며, 재무상태표·손익계산서·사업자등록증이 필요합니다.",
+        tag: "결재선 양식·유치 사례 반영"
+      },
+      {
+        id: "q6",
+        category: "증설·보증보험",
+        updatedAt: "2026.12.31",
+        question: "증설 통신지 서류를 고객이 따로 준비해야 하나요?",
+        answer: "고객은 개통 서류(사업자등록증, 대리인 방문 시 인감증명서·위임장·신분증)만 준비하면 됩니다. 유큐브 사전조회 캡처와 통신지 작성·첨부는 매장이 처리합니다. 통신지 엑셀에 캡처할 화면과 필요 서류가 나와 있으니 그대로 따르면 됩니다. (신제주직영점 사례)",
+        tag: "유치 사례 반영"
+      },
+      {
+        id: "q7",
+        category: "위임장·서류",
+        updatedAt: "2026.12.31",
+        question: "위임장 도장이 인감증명서 도장과 다르면 어떻게 되나요?",
+        answer: "같은 도장으로 보고 개통했다가 비정상 처리되어 사용인감계를 추가로 받은 사례가 있습니다. 접수 전 위임장 날인과 인감증명서 인감을 나란히 놓고 모양을 꼼꼼히 대조하고, 다르면 사용인감계 등 보완 서류를 먼저 안내하세요. 도장을 식별할 수 없으면 반려됩니다.",
+        tag: "현장 애로 반영"
+      },
+      {
+        id: "q3",
+        category: "경쟁사·요금",
+        updatedAt: "2026.12.31",
+        question: "KT 단말 할인이나 SKT 보증금 조건을 들었을 때 어떻게 대응하나요?",
+        answer: "고객이 단말 할인보다 월 통신요금 절감을 중시하는지, 초기 비용(보증금 등)을 부담스러워하는지 먼저 확인하세요. 실제 유치 사례에서도 월 요금 절감 중심 제안(21건)과 타사 보증금 예치 부담(예: 20만 원) 대비 자사 초기 증설 비용(약 5.6만 원) 차이 안내(22건)가 주효했습니다. ※ 자사·타사 조건은 상담 시점 기준으로 재확인하세요.",
+        tag: "유치 사례 반영"
+      },
+      {
+        id: "q4",
+        category: "본인인증",
+        updatedAt: "2026.12.31",
+        question: "직영점 본인인증 범위와 대표자 고객센터 홈페이지 직접 인증은 어떻게 안내하나요?",
+        answer: "법인 개통과 본인확인 서비스는 별개입니다. 직영점에서 직접 처리 가능한 범위와 법인 대표자·관리자가 고객센터 홈페이지에서 직접 인증·신청하는 경로를 구분해 안내하세요. 관리자 계정 등록 여부와 공동인증서·신분증 사본·재직증명서(7일 이내) 등 최신 준비물은 공식 채널에서 확인하세요.",
+        tag: "현장 애로 반영"
+      },
+      {
+        id: "q5",
+        category: "관계·사후관리",
+        updatedAt: "2026.12.31",
+        question: "1회 유치 후 재가입·추가 회선으로 이어가려면 어떻게 관리하나요?",
+        answer: "제주 신제주직영점 사례처럼 고객사의 개통 담당 매니저와 관계를 유지하고, 증설 통신지·사전조회 같은 번거로운 절차를 매장이 대신 처리해 주는 것이 핵심입니다. 고객이 '1회선 더 추가할게요'만 말하면 되는 관계가 되면 추가 개통이 계속 이어집니다. 후속 연락 목적, 담당 역할, 다음 확인 일정을 합의해 두고, 앱이나 오픈채팅방에는 고객 연락처 등 개인정보를 저장하지 마세요.",
+        tag: "유치 사례 반영"
+      }
+    ];
+    // ★ 회선 증설 A to Z (2026년 기준) — 경로·결재선·보증보험료 업데이트 시 이 객체만 수정하세요.
+    const EXP_BASE = "2026년 기준";
+    const EXP_KEYWORDS = ["증설", "회선증설", "보증보험", "보증보험료", "sgi", "서울보증보험", "통신지", "품의", "결재선", "유큐브", "ucube", "사전조회", "f4", "사용인감계", "연체", "설립일", "6개월"];
+    const LINE_EXPANSION = {
+      source: "2026.08 통신지 결재선 양식 · 회선수증설_일반법인 시트",
+      intro: "기본 3회선까지는 일반 개통, 4회선부터는 증설 통신지(품의) 승인 후 개통합니다. 고객은 개통 서류만 준비하고, 사전조회 캡처와 통신지 작성은 매장이 처리합니다.",
+      conditions: [
+        "설립 6개월 미만 법인: 1회선만 가능 · 증설 불가 (대기업 계열사·공공기관·특수법인·자사 대리점 제외)",
+        "설립 6개월 이상 법인: 기본 3회선까지 개통 → 4회선부터 증설 통신지 결재 필요 (누적 4~9회선 / 10회선 이상 구분)",
+        "연체가 있으면 1회선도 개통 불가",
+        "증설은 사전조회 '보증보험 가능 회선수' 범위 안에서만 가능",
+        "선불 3회선 사용 중이면 선불 추가 불가 (후불은 검토 후 가능)"
+      ],
+      flow: [
+        "고객 요청 회선 수와 방문인(대표자/대리인) 확인 → 통신지 승인까지 기간이 걸린다는 점을 먼저 안내",
+        "유큐브 고객사전조회(F4)에서 회선제한·법인보증보험·할부 가능 회선 확인 후 화면 캡처 (첨부 1~3)",
+        "일괄연체조회 · 기업형태(휴폐업 조회) · 설립일 확인",
+        "증설 통신지(품의) 작성 + 첨부 파일 등록 → 결재 상신",
+        "승인 후 요청 기간(최대 7일) 안에 요청 매장 코드에서 개통 → 보증보험료 결제창이 뜨면 법인카드 결제 후 영수증 전달"
+      ],
+      paths: [
+        ["현재 개통 회선 수 (회선제한 여부)", "U CUBE > 고객사전정보조회(F4) > 사전조회 결과값 '회선제한여부' · 결과상세메시지의 현재 자사 모바일 개통 회선수", "1. 유큐브사전조회값_개통회선 (캡처)"],
+        ["법인 보증보험 한도 회선수", "U CUBE > 고객사전정보조회(F4) > 사전조회 결과값 '법인보증보험'", "2. 유큐브사전조회값_법인보증보험 (캡처)"],
+        ["할부 가능 회선수", "U CUBE > 고객사전정보조회(F4) > 사전조회 결과값 '보증보험할부가입가능여부'", "3. 유큐브사전조회값_할부회선 (캡처)"],
+        ["연체 여부", "U CUBE > 일괄연체조회 (연체 값이 있으면 1회선도 개통 불가)", ""],
+        ["법인 유형 (기업형태)", "U CUBE > 고객사전정보조회(F4) > 사전조회 결과값 > 사업자휴폐업조회 '기업형태' · 국세청 홈택스(www.hometax.go.kr) 휴폐업 조회", "국세청 휴폐업 조회 캡처"],
+        ["설립일 (6개월 미만 여부)", "사업자등록증의 설립(개업)연월일 또는 중소기업현황정보시스템(sminfo.smba.go.kr)", ""],
+        ["인감증명서 진위", "대법원 인터넷등기소(www.iros.go.kr) > 발급확인번호 + 대표자 이름 조회 (발급일로부터 6개월 이내 조회 가능)", "5. 인감증명서"]
+      ],
+      approvals: [
+        {
+          type: "직영점",
+          range: "누적 4~9회선",
+          title: "[CS]○○영업팀_법인 회선 증설 요청_10회선 미만(OO매장명_매장코드)",
+          flow: "기안 점장/FM → 합의(병렬) 영업팀회계 · 담당RM → 승인 영업팀장",
+          receiver: "점장/FM (기안자 수신처 지정)"
+        },
+        {
+          type: "직영점",
+          range: "누적 10회선 이상",
+          title: "[CS]○○영업팀_법인 회선 추가 증설 요청_10회선 이상(OO매장명_매장코드)",
+          flow: "기안 점장/FM → 합의(순차) 담당RM → 영업팀회계 → 승인 영업팀장",
+          receiver: "점장/FM (기안자 수신처 지정)"
+        },
+        {
+          type: "대리점",
+          range: "누적 4~9회선",
+          title: "[CS]○○영업팀_법인 회선 증설 요청_10회선 미만(OO매장명_매장코드)",
+          flow: "기안 영업팀회계 → 합의 담당RM → 승인 영업팀장",
+          receiver: "영업팀회계"
+        }
+      ],
+      approvalNote: "결재선은 2026년 통신지 결재선 양식 기준이며 담당자 이름은 표기하지 않습니다. 대리점 10회선 이상 등 위에 없는 경우와 개인 명의 3회선 초과 증설(별도 품의)은 최신 결재선 양식에서 확인하세요.",
+      attachments: [
+        "유큐브사전조회값_개통회선 (캡처)",
+        "유큐브사전조회값_법인보증보험 (캡처)",
+        "유큐브사전조회값_할부회선 (캡처)",
+        "사업자등록증 (발급일 제한 없음 · 원본 또는 사본)",
+        "인감증명서 — 대리인 방문 시 (누적 10회선 이상은 60일 이내 원본)",
+        "법인 위임장 (법인 인감 날인 · 7일 이내 원본) — 대리인 방문 시",
+        "신분증 — 대리인 또는 대표자 (원본)"
+      ],
+      attachNote: "대표자 방문: 1~4번 + 대표자 신분증 (총 5개 첨부) · 대리인 방문: 1~7번 모두 첨부. 대리인 방문인데 위임장·신분증이 없으면 개통할 수 없습니다.",
+      insurance: [
+        "상장·코스닥 등록·공공기관 등 '가입제외·미가입' 법인은 보증보험 없이 요청 회선만큼 증설 가능 (사전조회 결과상세메시지로 확인)",
+        "한도를 넘는 회선은 고객이 서울보증보험(1670-7000)에 직접 심사 요청 → 심사 후 사전조회(F4)에서 가능 회선수 재확인",
+        "서울보증보험 심사 필요 서류: 재무상태표 · 손익계산서 · 사업자등록증",
+        "5회선 이상 개통 시 추가 개통 가능 여부를 사전조회로 먼저 확인",
+        "보증보험료는 고객이 따로 가입해 오지 않습니다. 개통 중 단말 할부 결제창처럼 보증보험 결제창이 뜨면 고객사 법인카드로 결제하고 영수증을 전달합니다.",
+        "실제 보험료는 개통 시 U CUBE 팝업에서 최종 확인"
+      ],
+      insuranceFees: [
+        ["일반 요금제", "회선당 44,660원"],
+        ["데이터 전용 요금제", "회선당 11,165원"],
+        ["보험 유효기간", "24개월"]
+      ],
+      insuranceTargets: [
+        ["신설법인 (설립 6개월 이내)", "2회선부터"],
+        ["일반법인 (설립 6개월 초과)", "5회선부터"],
+        ["공공기관·상장법인·대기업 및 계열사", "원칙적으로 면제"]
+      ],
+      insuranceFeeNote: "2025년 12월 1일부터 인하된 금액 · 보험 가입 대상 회선별 부과 (출처: 사내 Confluence 법인보증보험료 안내)",
+      insuranceNote: "보증보험료는 회선별로 부과되며, 실제 금액은 개통 시 U CUBE 팝업 화면으로 최종 확인 후 고객에게 안내하세요.",
+      rejects: [
+        "위임장 도장과 인감증명서 도장이 다르면 비정상 처리 → 사용인감계 추가 필요 (실제 사례). 접수 전 두 도장을 나란히 놓고 대조하세요.",
+        "인감증명서는 원본만 인정 (원본 음영이 없는 사본은 반려)",
+        "위임장 유효기간 7일은 주말도 포함",
+        "위임장·인감증명서 도장을 식별할 수 없으면 반려",
+        "대표자·대리인 신분증 편집본(식별 불가)은 반려",
+        "사업자등록증 외 서류는 모두 원본 · 팩스본 불가"
+      ]
+    };
+    const FIELD_CONTENT = {
+      industry: {
+        cards: [
+          {
+            title: "주류·식자재 유통",
+            approach: "거래처 주문·납품 문의가 특정 직원의 개인번호에 몰리는지 확인합니다.",
+            opening: "거래처 주문이나 납품 문의는 회사 번호로 받으세요, 아니면 담당자 개인번호로 받으세요?",
+            next: "담당자가 바뀔 때 연락이 끊긴다면 주문·배송 문의용 업무번호 1회선과 운영 담당자를 함께 검토합니다."
+          },
+          {
+            title: "어린이집",
+            approach: "보호자 연락에 기존 대표전화나 소통 앱으로 해결되지 않는 상황이 있는지 확인합니다.",
+            opening: "등·하원 시간 변경이나 급한 연락은 어느 번호로 받으세요?",
+            next: "교사 개인번호 노출이 불편하다면 원 공용 업무번호를 검토합니다. 기존 수단으로 충분하면 회선 추가를 권하지 않습니다."
+          },
+          {
+            title: "복지관·복지법인",
+            approach: "방문 상담이나 현장 프로그램 중에도 담당자 부재 시 문의를 이어받을 수 있는지 확인합니다.",
+            opening: "담당자가 외근 중이면 현장 프로그램 문의는 누가 이어받으세요?",
+            next: "응대 공백이 있다면 현장팀 공용 회선을 검토하고, 구매·승인 담당자와 후속 상담을 잡습니다."
+          },
+          {
+            title: "학원·교육업",
+            approach: "신규 등록 문의와 재원생 연락이 어느 번호로 들어오는지 확인합니다.",
+            opening: "신규 등록 문의와 학부모 연락을 같은 번호로 받으세요? 강사 개인번호로 오는 연락도 있나요?",
+            next: "개인번호 노출이나 문의 공백이 문제라면 상담실 공용 업무폰부터 검토합니다."
+          }
+        ],
+        approvedCases: [
+          {
+            title: "유림 메디톡스 · 고객 니즈 기반 맞춤 제안",
+            count: "21건",
+            strategy: "월 통신요금 절감 중심 제안",
+            approach: "2nd 개통을 위해 방문한 대표이사와의 자연스러운 대화를 통해 법인폰 가입 니즈를 발굴하고, 이후 사무실을 2~3차례 방문하며 상담 및 가입 추진.",
+            need: "단말 할인보다 고객이 중시하는 월 통신요금 절감.",
+            proposal: "KT의 단말 할인 제안에 대응하여, 고객이 중시하는 월 통신요금 절감에 집중한 저가 요금제 제안.",
+            outcome: "21건 유치 성공.",
+            takeaway: "경쟁사 단말 할인에 무조건 맞서기보다, 고객이 실제로 중시하는 비용 기준(월 요금 vs 단말)을 먼저 확인하세요."
+          },
+          {
+            title: "에프원 한국케이알씨 · 경쟁사 대비 가입 조건 우위",
+            count: "22건",
+            strategy: "초기 비용(보증금·증설비) 부담 완화",
+            approach: "회선 증설을 검토 중인 법인을 대상으로 경쟁사 대비 초기 비용 조건을 비교 안내.",
+            need: "SKT 회선 증설 시 20만 원의 보증금 예치 부담 발생.",
+            proposal: "자사 회선 증설 비용(약 5.6만 원)과의 차이를 바탕으로 초기 비용 부담을 낮춘 가입 조건을 제시.",
+            outcome: "22건 유치 성공 (※ 실제 비용·보증금 조건은 시점·유형별로 상이할 수 있으므로 사전 확인).",
+            takeaway: "타사 보증금 예치 부담이 있는 고객에게는 초기 총비용 차이를 알기 쉽게 비교해 주세요."
+          },
+          {
+            title: "라이드플럭스 (제주 신제주직영점) · 증설 절차 대행으로 지속 유치",
+            count: "지속 증설",
+            strategy: "개통 담당 매니저 전담 응대 · 증설 절차 대행",
+            approach: "첫 신규 개통을 맡은 뒤, 고객사의 모바일 개통 담당 매니저가 추가 개통 때마다 같은 직원을 찾아오는 관계를 구축.",
+            need: "설립 6개월 이후 회선을 늘릴 때 증설 통신지·보증보험 절차를 번거로움 없이 처리해 줄 창구.",
+            proposal: "통신지 승인 기간을 미리 안내하고, 사전조회 캡처·통신지 작성은 매장이 처리. 고객은 개통 서류만 준비하고, 보증보험료는 개통 시 법인카드로 결제한 뒤 영수증 전달.",
+            outcome: "고객이 '1회선 더 추가할게요'만 말하면 처리되는 관계로 지속 증설. 법인 업무를 어려워하는 주변 대리점의 법인 고객도 유입.",
+            takeaway: "첫 개통 때 위임장 도장과 인감증명서 도장을 꼼꼼히 대조하세요(불일치 시 사용인감계 필요). 번거로운 증설 절차를 매장이 대신 챙겨 주는 것이 재방문을 만듭니다."
+          }
+        ]
+      },
+      faq: [
+        {
+          question: "개인사업자와 법인, 무엇부터 구분하나요?",
+          answer: "사업자등록증에서 사업자 유형을 확인하고 가입 명의와 신청 업무를 확인하세요. 개인사업자에게 법인 인감증명서나 법인 위임장이 일률적으로 필요하다고 안내하지 마세요."
+        },
+        {
+          question: "법인카드로 통신요금을 자동납부할 수 있나요?",
+          answer: "신규 등록인지 납부수단 변경인지, 카드와 회선의 명의가 어떻게 되는지 확인하세요. 등록 가능 여부와 준비물은 공식 채널에서 확인합니다. 문의방에 카드번호나 사진을 올리지 마세요."
+        },
+        {
+          question: "기업 인터넷과 법인폰을 결합할 수 있나요?",
+          answer: "이용 중인 인터넷 상품명, 인터넷과 모바일 명의, 결합할 회선 수를 확인하세요. 적용 여부와 할인액은 조건을 확인한 뒤 안내합니다."
+        },
+        {
+          question: "법인 명의로 하면 요금이 더 저렴한가요?",
+          answer: "법인 명의만으로 할인이 자동 적용되지는 않습니다. 같은 데이터·통화 조건에서 월정액, 가능한 할인, 단말기 비용을 나눠 비교하세요."
+        },
+        {
+          question: "대표자가 못 오면 직원이 대신 방문해도 되나요?",
+          answer: "본점 대리인인지 지점 대리인인지 먼저 확인하고 해당 구비서류를 안내하세요. 대리인 신분증, 위임장과 인감서류의 기한·날인을 사전 확인합니다."
+        },
+        {
+          question: "지점 대표자가 방문해도 본점 서류가 필요한가요?",
+          answer: "지점 대표자와 대리인 모두 지점 방문 업무 필수 서류 카드를 확인하세요. 지점 사업자등록증만 준비하면 된다고 안내하지 마세요."
+        },
+        {
+          question: "직원 개인폰 번호를 회사 명의로 바꿀 수 있나요?",
+          answer: "현재 명의, 바꿀 명의, 변경 사유를 먼저 확인하세요. 해당 명의변경 증빙과 최신 접수 기준을 확인한 뒤 가능 여부를 안내합니다."
+        },
+        {
+          question: "업무폰 한 대를 오늘 바로 추가할 수 있나요?",
+          answer: "기존 회선, 요청 회선, 미납·할부 현황과 승인 필요 여부를 먼저 확인하세요. 확인 전 당일 개통을 약속하지 마세요."
+        },
+        {
+          question: "위임장 도장이 흐리거나 번졌으면 어떻게 하나요?",
+          answer: "인감증명서의 인감과 대조할 수 없다면 접수 전에 보완을 안내하세요. 일반 문의방에서 인감이나 위임장 사진을 받지 마세요."
+        },
+        {
+          question: "유심만 가져오면 교체할 수 있나요?",
+          answer: "유심과 단말기를 함께 지참하도록 안내하고 방문인 유형에 맞는 기본서류도 확인하세요."
+        },
+        {
+          question: "법인폰을 개통하면 바로 본인인증이 되나요?",
+          answer: "개통과 본인확인 서비스는 별도입니다. 법인 관리자 계정 등록 여부를 확인하세요. 실사용자 신청 후 관리자 승인이 필요합니다."
+        },
+        {
+          question: "단말기 할부금을 내면 세금계산서도 매월 나오나요?",
+          answer: "할부 납부와 세금계산서 발행은 별개입니다. 할부원금 전액이 한 번 반영되는 방식과 파트너 개통 건의 별도 발급 절차를 개통 전에 안내하세요."
+        }
+      ],
+      documentExamples: [
+        {
+          title: "법인 위임장 작성 예시 (도식·체크리스트)",
+          summary: "기재 위치를 설명하기 위한 가상 예시입니다. 실제 접수에는 최신 공식 양식을 사용하세요.",
+          fields: [
+            ["① 위임하는 법인", "[법인명]", "공식 양식이 요구하는 법인 정보를 사업자등록증·인감증명서와 대조합니다."],
+            ["② 위임받는 사람", "[방문 대리인 성명]", "실제 방문인의 신분증 성명과 정확히 일치하는지 확인합니다."],
+            ["③ 위임할 업무", "[예: 업무폰 회선 증설]", "실제 요청하는 업무와 위임 범위가 일치하는지 확인합니다."],
+            ["④ 작성일", "[YYYY-MM-DD]", "날짜가 빠지지 않았는지 확인하고 접수일 기준 7일 이내인지 대조합니다."],
+            ["⑤ 법인 인감", "[법인 인감 날인란]", "지정 위치에 선명하게 날인하고 인감증명서(60일 이내)와 일치하는지 확인합니다."]
+          ],
+          checklist: [
+            "최신 공식 양식인지 확인",
+            "공식 양식의 필수 기재란을 모두 작성했는지 확인",
+            "위임 내용과 실제 요청 업무가 일치하는지 확인",
+            "대리인 정보와 실제 방문인이 일치하는지 확인",
+            "작성일(7일 이내)과 날인란 누락 여부 확인",
+            "인감 불일치, 흐림 또는 번짐이 있으면 접수 전에 보완 안내",
+            "지점 업무는 본점 위임장 등 해당 방문인 유형의 서류 확인"
+          ],
+          caution: "실제 위임장·신분증·인감 이미지를 예시로 게시하거나 오픈채팅방에 올리지 마세요. 기준일: 2026.12.31"
+        }
+      ],
+      escalation: {
+        columns: ["파트너 매장", "직영점", "공식 고객센터"],
+        rows: [
+          ["개통·해지·유심교체", "처리 가능 업무입니다. 해당 매장과 구비서류를 사전 확인하세요.", "처리 가능 업무입니다. 방문 전 구비서류와 준비물을 확인하세요.", "처리 가능한 매장과 방문 준비사항 문의"],
+          ["회선 증설", "회선 현황과 증설 가능 여부를 확인한 뒤 접수 안내", "회선 현황과 증설 가능 여부를 확인한 뒤 접수 안내", "승인 조건이나 처리 채널이 불명확할 때 문의"],
+          ["명의변경", "변경 사유·증빙 확인 후 해당 매장 처리 가능 여부 안내", "변경 사유와 기본·추가 증빙 확인 후 접수 안내", "예외 유형의 필요서류와 처리 채널 문의"],
+          ["법인폰 본인확인", "직접 처리하지 않고 공식 홈페이지 신청 안내·지원", "직접 처리 가능. 방문 전 서류와 신청 가능 여부 확인", "신청 또는 관리자 승인 절차 문의"],
+          ["납부수단·결합 조건", "조건을 약속하기 전에 상품과 명의를 확인", "변경 가능 여부와 준비사항 확인", "최신 적용 조건과 처리 채널 문의"],
+          ["서류 기준이 불명확한 경우", "임의로 접수하지 않고 승인된 문의 채널로 확인", "최신 기준과 보완 필요 여부 확인", "구비서류와 접수 기준 문의"]
+        ],
+        caution: "고객센터는 확인·문의 경로입니다. 모든 업무가 전화로 처리된다는 뜻은 아닙니다. 서류 대조가 필요한 개별 건은 회사가 승인한 업무 채널로 전환하세요."
+      }
+    };
+    const STEPS = [
+      {
+        title: "발굴 · 방문 준비",
+        text: "매장 방문 고객(2nd 개통 등)·기존 인적 네트워크에서 대상을 고르고, 니즈 파악 질문 1개를 준비합니다.",
+        checks: [
+          "개인번호 노출·인수인계 공백 등 업무 불편 확인 질문 준비",
+          "고객 우선순위 파악 준비: 월 통신요금 절감 vs 단말 할인 vs 초기 비용",
+          "업종별 첫 멘트 참고 (실전 가이드 → 업종별 접근 팁)"
+        ],
+        caution: "새 고객 리스트를 억지로 만들기보다 기존 매장 접점과 인적 네트워크부터 자연스럽게 시작하세요.",
+        next: "유치 사례 · 첫 멘트 보기", page: "field", section: "cases"
+      },
+      {
+        title: "조건 비교 · 맞춤 제안",
+        text: "고객이 중시하는 조건을 확인한 뒤 맞춤 제안을 제시하고, 필요 시 사무실 재방문 등 후속 상담 일정을 잡습니다.",
+        checks: [
+          "월 요금 절감 중시 고객: 단말 할인 경쟁 대신 저가 요금제 중심 비교 (사례 ①)",
+          "초기 비용 민감 고객: 타사 보증금 예치 부담 vs 자사 증설 비용 차이 비교 (사례 ②)",
+          "상담 상대(대표/총무/실사용자)에 맞는 후속 질문과 다음 상담일 합의"
+        ],
+        caution: "자사·타사 비용과 보증금 조건은 시점·법인 유형별로 달라질 수 있으므로, 최신 조건 확인 전 확정 금액을 약속하지 마세요.",
+        next: "상대별 첫 상담 질문", page: "field", section: "consult"
+      },
+      {
+        title: "증설·보증보험 점검 · 구비서류 안내",
+        text: "설립일·연체·보증보험 가능 회선수를 사전조회로 먼저 확인하고, 4회선부터는 증설 통신지 승인 기간을 고객에게 미리 안내합니다.",
+        checks: [
+          "기본 3회선 · 4회선부터 증설 통신지(품의) 승인 필요 (설립 6개월 미만은 1회선만)",
+          "유큐브 고객사전조회(F4) 캡처 3종 + 일괄연체조회 · 기업형태 확인 (2026년 기준 경로)",
+          "보증보험료는 개통 시 법인카드 결제 안내 (회선당 44,660원 · 데이터 전용 11,165원, U CUBE 팝업 최종 확인) · 위임장 7일(주말 포함) · 인감증명서 원본"
+        ],
+        caution: "승인 후 요청 기간(최대 7일) 안에 요청 매장 코드에서만 개통됩니다. 승인 전 당일 개통을 약속하지 마세요.",
+        next: "증설 A to Z (진행 순서·결재선)", page: "field", section: "expansion"
+      },
+      {
+        title: "위임장 확인 · 개통 · 본인인증",
+        text: "실제 법인 위임장 기재 항목과 인감 날인을 대조하고, 개통 이후 필요한 본인인증 경로를 구분해 안내합니다.",
+        checks: [
+          "범용 위임장 법인 항목 확인: 법인명·사업자번호, 업무 선택(기타: 증설/유심), 작성일 포함 7일, 법인 인감",
+          "지점 업무(지점 대표자 포함)는 본점 법인 인감·본점 위임장·본/지점 사업자등록증 모두 확인",
+          "법인폰 본인인증: 직영점 직접 처리 범위 vs 대표자 고객센터 홈페이지 직접 인증 안내"
+        ],
+        caution: "개통만으로 본인확인 서비스가 자동 활성화되지 않습니다. 예외 건은 확답 전 공식 채널에 먼저 문의하세요.",
+        next: "위임장 실제 양식 · 작성법", page: "field", section: "documents"
+      },
+      {
+        title: "사후관리 · 신뢰 유지 · 사례 공유",
+        text: "개통 후 법인 CS 업무를 꾸준히 지원해 담당자와의 신뢰를 쌓고, 매년 재가입·추가 회선으로 연결합니다.",
+        checks: [
+          "처리 결과·남은 절차 안내 및 법인 CS 공식 연락 경로 공유 (사례 ③)",
+          "다음 요청 업무·담당 역할·확인 일정 합의",
+          "새 유치 사례나 자주 묻는 질문은 익명으로 오픈채팅방에 공유해 Q&A 업데이트"
+        ],
+        caution: "고객사명·개인정보·신분증·인감 사진은 앱과 오픈채팅방에 절대 저장하거나 올리지 마세요.",
+        next: "사후관리 가이드(12번)", page: "guide", filter: "접근", card: 12
+      }
+    ];
+    const CONSULT_ROLES = [
+      {
+        name: "대표",
+        question: "최근 업무폰을 추가하거나 교체할 때 누가 결정했고, 가장 중요했던 조건은 무엇이었나요?",
+        next: "비용과 고객 응대 공백 중 먼저 해결할 문제를 확인합니다."
+      },
+      {
+        name: "총무·회계",
+        question: "최근 입·퇴사나 교대 때 업무폰과 고객 연락을 어떻게 인수인계하셨나요?",
+        next: "담당자 교체 때 연락이 끊긴다면 교대 근무자가 함께 쓸 업무번호를 검토합니다."
+      },
+      {
+        name: "실사용자",
+        question: "최근 업무폰으로 인증하거나 고객 연락을 받을 때 어떤 점이 불편했나요?",
+        next: "연락 누락, 개인번호 노출, 인증 불편 중 최근 실제로 겪은 상황을 확인합니다."
+      }
+    ];
+    const TRANSFER_EXAMPLE = [
+      "기존 법인 측: 본점 대리인 방문이므로 2번 카드의 기본서류와 법인 인감날인 위임장을 확인합니다.",
+      "신규 법인 측: 본점 대표자 방문이므로 1번 카드의 대표자 신분증, 사업자등록증 사본, 법인 인감증명서를 확인합니다.",
+      "변경 사유·증빙: 사업 양수도 계약서 등 사유 증빙(4번)과 명의 유형별 제3기관 증빙·유효기간(5번)을 구분해 확인합니다."
+    ];
+    const FOLLOW_UP = [
+      "다음 요청 업무 합의 (예: 업무폰 추가)",
+      "확인할 담당 역할 합의 (예: 총무·회계)",
+      "다음 확인 일정 합의 (예: 다음 주 화요일)"
+    ];
+    const VISIT_CHECKS = [
+      "요청 업무와 범위 확인",
+      "본점·지점 및 방문인 유형 확인",
+      "서류·유효기간·날인 확인",
+      "처리 가능 매장과 담당자 확인",
+      "방문 일정 확정"
+    ];
+    const VISIT_TASKS = [
+      {
+        name: "신규 개통",
+        tip: "금융기관·업무 사이트 인증이 필요한지 먼저 묻고, 필요하면 11번 법인폰 본인확인 카드를 확인합니다.",
+        card: 11,
+        link: "본인확인 절차(11번)",
+        inquiry: "구비서류, 처리 가능 매장과 본인확인 절차"
+      },
+      {
+        name: "회선 증설",
+        tip: "기존 회선 수와 추가 수량, 미납·할부 상태, 사전 승인 필요 여부를 확인합니다.",
+        card: 8,
+        link: "회선 증설 확인(8번)",
+        inquiry: "증설 가능 여부, 사전 승인 필요 여부, 구비서류와 처리 가능 매장"
+      },
+      {
+        name: "명의변경",
+        tip: "기존·신규 명의의 방문인 유형을 각각 정하고, 변경 사유 증빙과 제3기관 증빙을 나눠 확인합니다.",
+        card: 4,
+        link: "명의변경 증빙(4번)",
+        inquiry: "양측 기본서류와 변경 사유·제3기관 증빙"
+      }
+    ];
+    const VISITORS = [
+      { name: "본점 대표자", card: 1, tip: "대표자 신분과 기본 구비서류를 확인합니다." },
+      { name: "본점 대리인", card: 2, tip: "위임 범위와 유효기간, 인감 일치 여부를 확인합니다." },
+      { name: "지점 대표자·대리인", card: 3, tip: "지점 서류와 함께 본점 위임장 등 본점 서류를 확인합니다." },
+      { name: "미정", card: 6, tip: "서류를 안내하기 전에 실제 방문인을 확인합니다." }
+    ];
+    const pages = ["home", "steps", "guide", "field", "cases", "help"];
+    const categories = ["서류", "CS", "접근"]; // 홈 타일 순서(필수 서류 → CS 확인)와 맞춤
+    const get = id => document.getElementById(id);
+    const app = get("app");
+    const appHeader = get("app-header");
+    const headerBack = get("header-back");
+    const headerTitle = get("header-title");
+    const search = get("guide-search");
+    const fieldRoot = get("field-content");
+    const pageScroll = { home: 0, steps: 0, guide: 0, field: 0, cases: 0, help: 0 };
+    const HEADER_TITLES = {
+      steps: "상담 SOP (5단계)",
+      guide: "서류·CS 통합 검색",
+      field: "실전 가이드",
+      cases: "유치 사례",
+      help: "문의하기"
+    };
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = get("app-toast");
+      const textEl = get("app-toast-text");
+      if (!toast || !textEl) return;
+      textEl.textContent = message;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2100);
+    }
+    function getSafeSupportUrl() {
+      try {
+        const url = new URL(APP_CONFIG.supportUrl);
+        if (url.protocol === "https:" && !url.username && !url.password) return url.href;
+      } catch {
+      }
+      return "";
+    }
+    function syncClearBtn(inputEl, btnEl) {
+      if (!inputEl || !btnEl) return;
+      btnEl.hidden = !inputEl.value;
+    }
+    const lastFocus = {};
+    let currentPage = null;
+    let activeCategory = "서류";
+    let scenarioActive = false;
+    let activeReturnTarget = null;
+    let manualInquiryEdited = false;
+    let activeQnaCategory = "전체";
+    let setQnaCategory = null;
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text != null) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    function button(text, className = "btn") {
+      const node = el("button", text, className);
+      node.type = "button";
+      return node;
+    }
+    function action(text, run, className) {
+      const node = button(text, className);
+      node.addEventListener("click", run);
+      return node;
+    }
+    function disclosure(title, id, metaText) {
+      const panel = el("details");
+      if (id) panel.id = id;
+      const summary = el("summary");
+      summary.append(el("span", title, "summary-title"));
+      let meta = null;
+      if (metaText != null) {
+        meta = el("span", metaText, "summary-meta");
+        summary.append(meta);
+      }
+      const body = el("div", null, "details-body");
+      panel.append(summary, body);
+      return { panel, body, meta, summary };
+    }
+    function addBackToList(item, parentPanel, label) {
+      const wrap = el("div", null, "actions back-to-list");
+      wrap.append(action(label, () => {
+        item.panel.open = false;
+        parentPanel.scrollIntoView({ block: "start" });
+        const sm = parentPanel.querySelector("summary"); if (sm) sm.focus({ preventScroll: true });
+      }, "btn btn-sm"));
+      item.body.append(wrap);
+    }
+    function line(parent, label, value, className) {
+      const row = el("p", null, className);
+      row.append(el("strong", label + ": "), document.createTextNode(value));
+      parent.append(row);
+      return row;
+    }
+    function list(items) {
+      const ul = el("ul");
+      items.forEach(item => ul.append(el("li", item)));
+      return ul;
+    }
+    function note(text) {
+      return el("p", text, "note");
+    }
+    function errorText(err) {
+      return err && err.message ? err.message : String(err);
+    }
+    function safeRun(name, run, targetId) {
+      try {
+        run();
+      } catch (err) {
+        console.error(`[${name}]`, err);
+        const box = targetId ? get(targetId) : null;
+        if (box) {
+          box.replaceChildren(note(`[${name}] 표시 중 오류가 발생했습니다: ${errorText(err)} — 이 화면을 캡처해 담당자에게 전달해 주세요.`));
+        }
+      }
+    }
+    // 공용 복사 헬퍼 (Clipboard API + execCommand 폴백 + 토스트 알림)
+    async function copyText(text, statusEl, okMessage = "복사했습니다.") {
+      if (statusEl) {
+        statusEl.textContent = "";
+        statusEl.classList.remove("ok");
+      }
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+          throw new Error("clipboard unavailable");
+        }
+        await navigator.clipboard.writeText(text);
+        if (statusEl) {
+          statusEl.textContent = okMessage;
+          statusEl.classList.add("ok");
+        }
+        showToast(okMessage);
+        return true;
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        let ok = false;
+        try {
+          ok = typeof document.execCommand === "function" && document.execCommand("copy");
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(temp);
+        if (statusEl) {
+          statusEl.textContent = ok
+            ? okMessage
+            : "자동 복사가 제한되었습니다. 내용을 길게 눌러 직접 복사해 주세요.";
+          if (ok) statusEl.classList.add("ok");
+        }
+        showToast(ok ? okMessage : "자동 복사가 제한되었습니다.");
+        return ok;
+      }
+    }
+    function normalize(text) {
+      return String(text ?? "").normalize("NFKC").toLowerCase().trim();
+    }
+    function compact(text) {
+      return normalize(text).replace(/\s+/g, "");
+    }
+    // v2.9 검색: 전체 문구가 없어도 핵심 단어 하나만 맞으면 결과 표시
+    const SEARCH_STOPWORDS = ["뭐", "뭐가", "무엇", "어떻게", "얼마", "얼마나", "있나요", "있어요", "필요", "필요해요", "필요한", "왔어요", "하려면", "해요", "알려줘", "관련", "방법", "좀"];
+    const SEARCH_SUFFIX = /(이에요|예요|해요|하려면|인가요|은요|는요|이요|에서|으로|이랑|하고|은|는|이|가|을|를|도|만|요|로|에)$/;
+    function searchTerms(query) {
+      const cleaned = normalize(query).replace(/[,、?!.·]+/g, " ").trim();
+      if (!cleaned) return [];
+      const terms = [];
+      cleaned.split(/\s+/).forEach(raw => {
+        if (SEARCH_STOPWORDS.includes(raw)) return;
+        const base = raw.length > 2 ? raw.replace(SEARCH_SUFFIX, "") : raw;
+        const term = base || raw;
+        if (term && !SEARCH_STOPWORDS.includes(term) && !terms.includes(term)) terms.push(term);
+      });
+      return terms;
+    }
+    function searchScore(textList, query) {
+      const cleaned = normalize(query).trim();
+      if (!cleaned) return 1;
+      const fields = textList.map(compact);
+      const phrase = compact(cleaned);
+      if (fields.some(field => field.includes(phrase))) return 100;
+      const terms = searchTerms(query);
+      if (!terms.length) return 0;
+      const hit = terms.filter(term => fields.some(field => field.includes(term))).length;
+      if (!hit) return 0;
+      return hit === terms.length ? 50 + hit : hit;
+    }
+    function matchesTerms(textList, query) {
+      return searchScore(textList, query) > 0;
+    }
+    function guideFields(card) {
+      const added = card.id === 4 || card.id === 5
+        ? TRANSFER_EXAMPLE
+        : card.id === 12 ? FOLLOW_UP : [];
+      return [card.category, card.title, card.summary, ...card.items, card.caution, ...added];
+    }
+    function guideScore(card, query) {
+      return searchScore(guideFields(card), query);
+    }
+    function matchesGuideSearch(card, query) {
+      const added = card.id === 4 || card.id === 5
+        ? TRANSFER_EXAMPLE
+        : card.id === 12 ? FOLLOW_UP : [];
+      return matchesTerms([
+        card.category, card.title, card.summary,
+        ...card.items, card.caution, ...added
+      ], query);
+    }
+    function openCard(id) {
+      const card = GUIDE_DATA.find(entry => entry.id === id);
+      if (card) showPage("guide", { filter: card.category, card: id });
+    }
+    // v2.5 CS 카드 안의 '필수 서류 바로가기' 상자
+    function buildDocLinkBox(card) {
+      const box = el("div", null, "doc-link-box");
+      box.append(el("p", `${DOC_LINK_CARDS[card.id]} — 필수 서류 바로가기`, "doc-link-title"));
+      const row = el("div", null, "doc-link-row");
+      DOC_LINK_TARGETS.forEach(([docId, label]) => {
+        row.append(action(`${label} (${docId}번) ›`, () => showPage("guide", {
+          filter: "서류",
+          card: docId,
+          returnPage: "guide",
+          returnLabel: `← ${card.id}번 카드로 돌아가기`,
+          returnOptions: { filter: card.category, card: card.id, clearReturn: true }
+        }), "btn btn-sm"));
+      });
+      box.append(row);
+      return box;
+    }
+    function enhanceCard(card, body) {
+      if (card.id === 2 || card.id === 3 || card.id === 7) {
+        const actions = el("div", null, "actions");
+        actions.append(action("법인 위임장 실제 양식 · 작성법", () => showPage("field", { section: "documents", soloSection: true }), "btn btn-sm btn-outline-magenta"));
+        body.append(actions);
+      }
+      if (card.id === 4 || card.id === 5) {
+        const other = card.id === 4 ? 5 : 4;
+        const actions = el("div", null, "actions");
+        actions.append(action(
+          other === 5 ? "5번 제3기관 증빙 보기" : "4번 명의변경 증빙 보기",
+          () => openCard(other),
+          "btn btn-sm"
+        ));
+        body.append(
+          el("h4", "사업 양수도 예시: 기존 법인 대리인 + 신규 법인 대표자", "topic"),
+          list(TRANSFER_EXAMPLE),
+          actions
+        );
+      }
+      if (card.id === 8) {
+        const actions = el("div", null, "actions");
+        actions.append(
+          action("증설 A to Z (순서·결재선)", () => showPage("field", { section: "expansion", soloSection: true }), "btn btn-sm btn-primary"),
+          action("회선 증설 Q&A", () => showPage("field", { section: "expansion", soloSection: true, expQna: true }), "btn btn-sm btn-outline-magenta"),
+          action("증설 문의 양식 채우기", () => showInquiry(1, 1, true), "btn btn-sm")
+        );
+        body.append(actions);
+      }
+      if (card.id === 11) {
+        const actions = el("div", null, "actions");
+        actions.append(action("본인인증 Q&A 보기", () => showPage("field", { section: "qna", soloSection: true, qnaCat: "본인인증" }), "btn btn-sm btn-outline-magenta"));
+        body.append(actions);
+      }
+      if (card.id === 12) {
+        body.append(
+          el("h4", "다음 상담 약속 (확인 항목)", "topic"),
+          list(FOLLOW_UP)
+        );
+      }
+    }
+    function updateFilterCounts() {
+      get("guide-filters").querySelectorAll("button").forEach(btn => {
+        const cat = btn.dataset.category;
+        const total = cat === "전체"
+          ? GUIDE_DATA.length
+          : GUIDE_DATA.filter(c => c.category === cat).length;
+        btn.textContent = `${cat} (${total})`;
+        btn.setAttribute("aria-pressed", String(!search.value.trim() && cat === activeCategory));
+      });
+    }
+    function renderCrossResults(query) {
+      const box = get("guide-cross-results");
+      const trimmed = query.trim();
+      if (!trimmed) {
+        box.replaceChildren();
+        return 0;
+      }
+      const matches = [];
+      if (UCUBE_GUIDE.some(g => matchesTerms(["u cube", "ucube", "유큐브", "유 큐브", g.title, g.note, ...g.rows.flat()], trimmed))) {
+        matches.push({ type: "U CUBE", title: `U CUBE 가이드 (${EXP_BASE})`, desc: "가입정보조회 · F4 사전조회 · F5 요금 · 명의변경 · 본인확인 관리자 조회", section: "ucube" });
+      }
+      if (matchesTerms(EXP_KEYWORDS, trimmed)) {
+        matches.push({ type: "증설 A to Z", title: `법인 회선 증설 A to Z (${EXP_BASE})`, desc: "증설 조건 · 진행 순서 · 유큐브 경로 · 결재선 · 첨부 1~7 · 보증보험료", section: "expansion" });
+      }
+      FIELD_CONTENT.industry.approvedCases.forEach(item => {
+        if (matchesTerms([item.title, item.count, item.strategy, item.approach, item.need, item.proposal, item.outcome, item.takeaway], trimmed)) {
+          matches.push({ type: "유치 사례", title: `${item.title} (${item.count})`, desc: item.proposal, section: "cases" });
+        }
+      });
+      FIELD_QNA.forEach(item => {
+        if (matchesTerms([item.category, item.question, item.answer, item.tag], trimmed)) {
+          matches.push({ type: "현장 Q&A", title: item.question, desc: item.answer, section: "qna" });
+        }
+      });
+      if (matchesTerms(["위임장", "법인 위임장", "실제 양식", "업무 선택", "본인서명사실확인서", "인감날인", "유효기간", "7일"], trimmed)) {
+        matches.push({ type: "위임장 양식", title: "법인 위임장 실제 양식 · 작성법", desc: "빈 양식 번호 안내 + 법인 작성 예시 채움 토글", section: "documents" });
+      }
+      FIELD_CONTENT.industry.cards.forEach(item => {
+        if (matchesTerms([item.title, item.approach, item.opening, item.next], trimmed)) {
+          matches.push({ type: "업종 팁", title: item.title, desc: item.opening, section: "industry" });
+        }
+      });
+      FIELD_CONTENT.faq.forEach((item, i) => {
+        if (matchesTerms([item.question, item.answer], trimmed)) {
+          matches.push({ type: "FAQ", title: `${i + 1}. ${item.question}`, desc: item.answer, section: "faq" });
+        }
+      });
+      FIELD_CONTENT.escalation.rows.forEach(([task, ...cols]) => {
+        if (matchesTerms([task, ...cols], trimmed)) {
+          matches.push({ type: "이관 기준", title: task, desc: cols.join(" · "), section: "escalation" });
+        }
+      });
+      if (!matches.length) {
+        box.replaceChildren();
+        return 0;
+      }
+      const wrap = el("div", null, "cross-results");
+      wrap.append(el("h3", `함께 찾은 실전 콘텐츠 (${matches.length}건)`));
+      matches.forEach(m => {
+        const card = el("div", null, "cross-item");
+        const head = el("div", null, "cross-item-head");
+        head.append(el("span", m.type, "badge"), action("이동", () => showPage("field", { section: m.section }), "btn btn-sm"));
+        card.append(head, el("h4", m.title), el("p", m.desc, "fine-print"));
+        wrap.append(card);
+      });
+      box.replaceChildren(wrap);
+      return matches.length;
+    }
+    function renderGuide(openCardId) {
+      const view = get("guide-results");
+      const status = get("guide-status");
+      const openIds = new Set();
+      if (!app.hidden) {
+        view.querySelectorAll("details[data-guide-card-id][open]").forEach(panel => {
+          openIds.add(panel.dataset.guideCardId);
+        });
+      }
+      if (openCardId != null) openIds.add(String(openCardId));
+      const searching = Boolean(search.value.trim());
+      const matches = GUIDE_DATA.filter(card => {
+        // 검색어가 있으면 서류·CS·접근 전체에서 찾음
+        const inCategory = searching || activeCategory === "전체" || card.category === activeCategory;
+        return inCategory && matchesGuideSearch(card, search.value);
+      });
+      if (searching) {
+        const titleHit = card => compact(card.title).includes(compact(search.value)) || searchTerms(search.value).some(t => compact(card.title).includes(t));
+        matches.sort((a, b) =>
+          (guideScore(b, search.value) + (titleHit(b) ? 20 : 0)) - (guideScore(a, search.value) + (titleHit(a) ? 20 : 0)) || a.id - b.id
+        );
+      }
+      updateFilterCounts();
+      const fragment = document.createDocumentFragment();
+      for (const card of matches) {
+        const panel = el("details");
+        panel.id = `guide-card-${card.id}`;
+        panel.dataset.guideCardId = String(card.id);
+        panel.open = openIds.has(String(card.id));
+        const summary = el("summary");
+        summary.append(el("span", `${card.id}. ${card.title}`, "summary-title"));
+        summary.append(el("span", card.pill || card.category, `guide-summary-pill cat-${card.category}`));
+        const body = el("div", null, "details-body");
+        const bulletList = el("ul", null, "guide-bullets");
+        card.items.forEach(text => bulletList.append(el("li", text)));
+        body.append(el("p", card.summary, "description"), bulletList);
+        if (DOC_LINK_CARDS[card.id]) {
+          body.append(buildDocLinkBox(card));
+        }
+        if (card.caution) {
+          body.append(el("p", card.caution, "note-strong"));
+        }
+        enhanceCard(card, body);
+        panel.append(summary, body);
+        fragment.append(panel);
+      }
+      view.replaceChildren(fragment);
+      const crossCount = renderCrossResults(search.value);
+      if (searching) {
+        highlightIn(view, search.value);
+        highlightIn(get("guide-cross-results"), search.value);
+      }
+      syncReturnButton();
+      if (matches.length || crossCount) {
+        status.textContent = crossCount
+          ? `가이드 ${matches.length}건 · 실전 콘텐츠 ${crossCount}건`
+          : `가이드 ${matches.length}개 카드`;
+      } else {
+        status.textContent = "일치하는 항목이 없습니다. 검색어를 줄이거나 다른 분류(서류·CS·접근)를 선택해 보세요.";
+      }
+    }
+    // v2.21 홈에서 검색해 들어온 경우, 검색어를 지우면 홈 화면으로 복원
+    let fromHomeSearch = false;
+    function backToHomeIfFromSearch() {
+      if (!fromHomeSearch || currentPage !== "guide") return false;
+      fromHomeSearch = false;
+      search.value = "";
+      syncClearBtn(search, get("guide-search-clear"));
+      const hs = get("home-search");
+      if (hs) { hs.value = ""; syncClearBtn(hs, get("home-search-clear")); }
+      activeCategory = "서류";
+      renderGuide();
+      showPage("home", { resetScroll: true, clearReturn: true });
+      return true;
+    }
+    function setupGuide() {
+      const filters = get("guide-filters");
+      for (const name of categories) {
+        const btn = action(name, () => {
+          if (activeCategory === name) return;
+          activeCategory = name;
+          renderGuide();
+        });
+        btn.dataset.category = name;
+        filters.append(btn);
+      }
+      const guideClear = get("guide-search-clear");
+      search.addEventListener("input", () => {
+        syncClearBtn(search, guideClear);
+        if (!search.value.trim() && backToHomeIfFromSearch()) return;
+        renderGuide();
+      });
+      if (guideClear) {
+        guideClear.addEventListener("click", () => {
+          if (backToHomeIfFromSearch()) return;
+          search.value = "";
+          const hs = get("home-search");
+          if (hs) {
+            hs.value = "";
+            syncClearBtn(hs, get("home-search-clear"));
+          }
+          syncClearBtn(search, guideClear);
+          renderGuide();
+          search.focus();
+        });
+      }
+      get("guide-reset").addEventListener("click", () => {
+        if (backToHomeIfFromSearch()) return;
+        search.value = "";
+        syncClearBtn(search, guideClear);
+        const hs = get("home-search");
+        if (hs) {
+          hs.value = "";
+          syncClearBtn(hs, get("home-search-clear"));
+        }
+        activeCategory = "서류";
+        renderGuide();
+      });
+      renderGuide();
+    }
+    function syncReturnButton() {
+      document.querySelectorAll(".return-home-wrap").forEach(node => node.remove());
+      if (!activeReturnTarget || activeReturnTarget.targetPage !== currentPage) return;
+      const panel = get(activeReturnTarget.targetId);
+      if (!panel) return;
+      const body = panel.querySelector(".details-body");
+      if (!body) return;
+      const wrap = el("div", null, "actions return-home-wrap");
+      const returnPage = activeReturnTarget.returnPage || "home";
+      const returnCard = activeReturnTarget.returnCard;
+      const returnOptions = activeReturnTarget.returnOptions;
+      wrap.append(action(
+        activeReturnTarget.label,
+        () => showPage(returnPage, returnOptions ? Object.assign({}, returnOptions) : { returnCard }),
+        "btn full"
+      ));
+      body.append(wrap);
+    }
+    // ===== v1.9 휴대폰 뒤로가기(이전 화면 복귀) =====
+    let navFromHistory = false;
+    function cleanNavOptions(options) {
+      const out = {};
+      Object.keys(options || {}).forEach(key => {
+        const v = options[key];
+        if (v == null || typeof v === "function") return;
+        if (typeof v === "object" && !Array.isArray(v)) return;
+        out[key] = v;
+      });
+      return out;
+    }
+    // 유치 사례는 하단바 '유치 사례' 탭으로 분리: 기존 field/cases 연결을 사례 탭으로 전환
+    function normalizeCasesNav(name, options) {
+      if (name === "field" && options && options.section === "cases") {
+        return { name: "cases", options: { resetScroll: true, clearReturn: true } };
+      }
+      return { name, options: options || {} };
+    }
+    function showPage(name, options = {}) {
+      ({ name, options } = normalizeCasesNav(name, options));
+      if (!pages.includes(name)) return;
+      const prevPage = currentPage;
+      if (!navFromHistory && window.history && history.state && history.state.corpNav) {
+        try { history.replaceState(Object.assign({}, history.state, { scroll: window.scrollY }), ""); } catch (e) {}
+      }
+      showPageCore(name, options);
+      if (navFromHistory || !window.history) return;
+      const hasTarget = Boolean(options.filter || options.section || options.card || options.searchQuery != null);
+      if (prevPage === name && !hasTarget) return;
+      try {
+        history.pushState({ corpNav: true, page: name, options: cleanNavOptions(options), scroll: 0, depth: ((history.state && history.state.depth) || 0) + 1 }, "");
+      } catch (e) {}
+    }
+    function goBackScreen() {
+      if (window.history && history.state && history.state.corpNav && history.state.depth > 0) history.back();
+      else showPage("home", { resetScroll: true });
+    }
+    document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#float-back")) goBackScreen(); });
+    window.addEventListener("popstate", event => {
+      const st = event.state;
+      if (!st || !st.corpNav) return;
+      navFromHistory = true;
+      try {
+        const opts = Object.assign({}, st.options || {});
+        delete opts.resetScroll;
+        showPageCore(st.page, opts);
+        if (typeof st.scroll === "number" && st.scroll > 0) {
+          requestAnimationFrame(() => window.scrollTo(0, st.scroll));
+        }
+      } finally {
+        navFromHistory = false;
+      }
+    });
+    function showPageCore(name, options = {}) {
+      ({ name, options } = normalizeCasesNav(name, options));
+      if (name !== "guide" && typeof fromHomeSearch !== "undefined") fromHomeSearch = false;
+      if (!pages.includes(name)) return;
+      const isSamePage = currentPage === name;
+      const hasTarget = Boolean(options.filter || options.section || options.card);
+      if (currentPage && !isSamePage) {
+        pageScroll[currentPage] = window.scrollY;
+        const active = document.activeElement;
+        const prevPage = get(`page-${currentPage}`);
+        if (active && prevPage && prevPage.contains(active)) {
+          lastFocus[currentPage] = active;
+        }
+      }
+      if (options.returnLabel && hasTarget) {
+        const targetId = name === "field" && options.section
+          ? `field-${options.section}`
+          : name === "guide" && options.card
+            ? `guide-card-${options.card}`
+            : null;
+        if (targetId) {
+          activeReturnTarget = {
+            targetPage: name,
+            targetId,
+            returnPage: options.returnPage || "home",
+            returnCard: options.returnCard || null,
+            returnOptions: options.returnOptions || null,
+            label: options.returnLabel
+          };
+        }
+      } else if (options.clearReturn || name === "home" || name === "steps") {
+        activeReturnTarget = null;
+      }
+      for (const key of pages) get(`page-${key}`).hidden = key !== name;
+      currentPage = name;
+      // 홈에서는 고객센터 히어로 헤더를 직접 쓰고, 하위 화면에서만 상단 고정 헤더 표시
+      const isHome = name === "home";
+      if (appHeader) appHeader.hidden = isHome;
+      if (headerBack) headerBack.hidden = name !== "steps";
+      if (headerTitle && HEADER_TITLES[name]) headerTitle.textContent = HEADER_TITLES[name];
+      const floatBack = get("float-back");
+      if (floatBack) floatBack.hidden = name === "home";
+      const activeNavKey = name === "steps" ? "home" : name;
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        if (btn.classList.contains("btn")) return;
+        if (btn.dataset.nav === activeNavKey) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
+      if (name === "guide" && options.searchQuery != null) {
+        activeCategory = options.filter || "서류";
+        search.value = options.searchQuery;
+        syncClearBtn(search, get("guide-search-clear"));
+        pageScroll.guide = 0;
+        renderGuide(options.card);
+      } else if (name === "guide" && options.filter) {
+        activeCategory = options.filter;
+        search.value = "";
+        syncClearBtn(search, get("guide-search-clear"));
+        pageScroll.guide = 0;
+        renderGuide(options.card);
+      } else {
+        syncReturnButton();
+      }
+      const pageEl = get(`page-${name}`);
+      void pageEl.offsetHeight;
+      const heading = get(`heading-${name}`);
+      let target;
+      if (name === "field" && options.soloSection && options.section) {
+        fieldRoot.querySelectorAll(":scope > details[open]").forEach(panel => {
+          if (panel.id !== `field-${options.section}`) panel.open = false;
+        });
+      }
+      if (name === "field" && Array.isArray(options.openSections)) {
+        options.openSections.forEach(sec => {
+          const panel = get(`field-${sec}`);
+          if (panel) panel.open = true;
+        });
+      }
+      if (name === "field" && options.section === "qna" && setQnaCategory) {
+        setQnaCategory(options.qnaCat || "전체");
+      }
+      if (name === "field" && options.section) {
+        clearFieldSearch();
+        target = get(`field-${options.section}`);
+        if (target) target.open = true;
+        if (options.expQna && get("exp-qna")) {
+          get("exp-qna").open = true;
+          target = get("exp-qna");
+        }
+      } else if (name === "guide" && options.card) {
+        target = get(`guide-card-${options.card}`);
+      } else if (options.scrollToId) {
+        target = get(options.scrollToId);
+      }
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+        const summary = target.querySelector("summary");
+        if (summary) summary.focus({ preventScroll: true });
+        else heading.focus({ preventScroll: true });
+        return;
+      }
+      if (options.resetScroll || options.filter || options.searchQuery != null || (isSamePage && !options.returnCard)) {
+        pageScroll[name] = 0;
+        window.scrollTo(0, 0);
+        heading.focus({ preventScroll: true });
+        return;
+      }
+      const savedY = pageScroll[name] || 0;
+      if (savedY > 0) {
+        window.scrollTo(0, savedY);
+      } else if (options.returnCard && get(options.returnCard)) {
+        get(options.returnCard).scrollIntoView({ block: "start" });
+      } else {
+        window.scrollTo(0, 0);
+      }
+      const focusTarget = lastFocus[name];
+      if (focusTarget && focusTarget.isConnected && pageEl.contains(focusTarget)) {
+        focusTarget.focus({ preventScroll: true });
+      } else {
+        heading.focus({ preventScroll: true });
+      }
+    }
+    function renderSteps() {
+      const target = get("steps");
+      const fragment = document.createDocumentFragment();
+      STEPS.forEach((step, index) => {
+        const cardId = `step-card-${index + 1}`;
+        const card = el("article", null, "card");
+        card.id = cardId;
+        card.append(
+          el("p", `STEP ${index + 1}`, "step-tag"),
+          el("h3", step.title),
+          el("p", step.text)
+        );
+        if (Array.isArray(step.checks) && step.checks.length) {
+          const ul = el("ul", null, "sop-list");
+          step.checks.forEach(item => ul.append(el("li", item)));
+          card.append(el("span", "핵심 확인", "sop-do-label"), ul);
+        }
+        if (step.caution) {
+          card.append(el("p", step.caution, "note-strong"));
+        }
+        card.append(action(step.next, () => showPage(step.page, {
+          ...step,
+          returnPage: "steps",
+          returnCard: cardId,
+          returnLabel: `← 상담 SOP(${index + 1}단계)로 돌아가기`
+        })));
+        fragment.append(card);
+      });
+      target.replaceChildren(fragment);
+    }
+    function buildRealPoaSheet(sampleMode) {
+      const sheet = el("div", null, "poa-sheet");
+      const valCls = sampleMode ? "poa-field-val sample" : "poa-field-val";
+      const rowData = (label, blank, sample) => {
+        const f = el("div", null, "poa-field");
+        f.append(el("div", label, "poa-field-lbl"), el("div", sampleMode ? sample : blank, valCls));
+        return f;
+      };
+      const head = el("div", null, "poa-sheet-head");
+      head.append(el("strong", "위임장"), el("span", sampleMode ? "법인 작성 예시 (가상)" : "실제 양식 구조 (빈 양식)"));
+      sheet.append(head);
+      const chkRow = el("div", null, "poa-row-checks");
+      const chkTitle = el("strong");
+      chkTitle.append(el("span", "1", "poa-pin"), document.createTextNode("업무 선택"));
+      chkRow.append(chkTitle);
+      const chkList = el("div", null, "poa-check-list");
+      const checkOpts = sampleMode
+        ? [
+            ["□ 신규가입(개수: )", false],
+            ["□ 기기변경", false],
+            ["□ 통화내역 열람", false],
+            ["□ 명의변경", false],
+            ["☑ 기타 (회선 증설)", true]
+          ]
+        : [
+            ["□ 신규가입(개수: )", false],
+            ["□ 기기변경", false],
+            ["□ 통화내역 열람", false],
+            ["□ 명의변경", false],
+            ["□ 기타", false]
+          ];
+      checkOpts.forEach(([txt, on]) => chkList.append(el("span", txt, on ? "poa-check-on" : "")));
+      chkRow.append(chkList);
+      sheet.append(chkRow);
+      const g1 = el("div", null, "poa-grid");
+      const s1 = el("div", null, "poa-side");
+      s1.append(el("span", "2", "poa-pin"), el("span", "위임하는 고객"), el("small", "(가입자·법인)"));
+      const f1 = el("div", null, "poa-fields");
+      f1.append(
+        rowData("고객명 (법인명)", "법인명 기재", "(주)○○건설 (본점)"),
+        rowData("생년월일 (사업자번호)", "사업자등록번호 기재", "000-00-00000"),
+        rowData("휴대폰 · 연락처", "대표번호 / 유선 연락처", "062-000-0000"),
+        rowData("주소 (법인소재지)", "사업자등록증상 주소", "광주광역시 ○○구 ○○로 00")
+      );
+      g1.append(s1, f1);
+      sheet.append(g1);
+      const g2 = el("div", null, "poa-grid");
+      const s2 = el("div", null, "poa-side light");
+      s2.append(el("span", "3", "poa-pin"), el("span", "위임받는 고객"), el("small", "(방문 대리인)"));
+      const f2 = el("div", null, "poa-fields");
+      f2.append(
+        rowData("고객명 (법인명)", "방문 대리인 성명", "김○○ (방문 직원)"),
+        rowData("생년월일 (사업자번호)", "대리인 생년월일", "0000.00.00 (신분증 일치)"),
+        rowData("휴대폰 · 연락처", "대리인 휴대폰 번호", "010-0000-0000"),
+        rowData("위임고객과의 관계", "구체적 관계 기재", "직원 (총무팀 담당자)"),
+        rowData("주소 (법인소재지)", "대리인 주소 기재", "광주광역시 ○○구 ○○동")
+      );
+      g2.append(s2, f2);
+      sheet.append(g2);
+      const g3 = el("div", null, "poa-grid");
+      const s3 = el("div", null, "poa-side");
+      s3.append(el("span", "4", "poa-pin"), el("span", "위임하는 업무 내용"));
+      const cBox = el("div",
+        sampleMode
+          ? "법인 휴대폰 회선 증설 2회선 신청·개통 및 관련 업무 일체 (※ 명의변경 시 대상 번호 기재)"
+          : "구체적 업무명 · 회선 수 · 대상 번호 기재",
+        sampleMode ? "poa-content-box sample" : "poa-content-box"
+      );
+      g3.append(s3, cBox);
+      sheet.append(g3);
+      const g4 = el("div", null, "poa-grid");
+      const s4 = el("div", null, "poa-side light");
+      s4.append(el("span", "* 주요 안내사항"));
+      const nBox = el("div", null, "poa-notice-box");
+      [
+        ["[명의변경]", " 명의변경할 전화번호를 작성해 주세요."],
+        ["[신규가입]", " 여러 대 신규 개통 시 개통 개수를 꼭 기재해 주세요."],
+        ["[관계]", " 위임하는 고객과 대리인의 관계를 구체적으로 기재 (예: 직원, 선·후배 등)."],
+        ["[유효기간]", " 작성일 포함 7일까지 유효 (작성일만 위임 가능 명시 시 당일 한정)."]
+      ].forEach(([h, t]) => {
+        const p = el("p");
+        p.append(el("strong", h), document.createTextNode(t));
+        nBox.append(p);
+      });
+      const warnP = el("p", null, "poa-notice-warn");
+      warnP.append(el("strong", "[서명/인] "), document.createTextNode("법인 인감 날인 및 법인 인감증명서(60일 이내) 첨부 (원문의 본인서명사실확인서 대체 문구는 개인 기준 안내)"));
+      nBox.append(warnP);
+      g4.append(s4, nBox);
+      sheet.append(g4);
+      const g5 = el("div", null, "poa-grid");
+      const s5 = el("div", null, "poa-side light");
+      s5.append(el("span", "5", "poa-pin"), el("span", "개인정보 활용동의"));
+      const conBox = el("div", null, "poa-consent-box");
+      conBox.append(
+        el("p", "[필수] 대리인 확인·위임 업무·분쟁해결 목적으로 해지 후 요금 완납 후 6개월 이내(법령 별도 규정 시 해당 시점까지) 수집·이용 동의 (거부 시 위임 처리 제한 가능).")
+      );
+      const signBar = el("div", null, "poa-sign-bar");
+      signBar.append(
+        document.createTextNode("*위임받는 고객(대리인)"),
+        el("span", sampleMode ? "김○○ (서명)" : "서명 / 인", sampleMode ? "poa-sign-box sample" : "poa-sign-box")
+      );
+      conBox.append(signBar);
+      g5.append(s5, conBox);
+      sheet.append(g5);
+      const foot = el("div", null, "poa-footer");
+      foot.append(el("p", "본인은 위 업무 수행을 대리인에게 위임합니다.", "poa-footer-stmt"));
+      const footRow = el("div", null, "poa-footer-row");
+      const dateWrap = el("span", null, sampleMode ? "poa-date sample" : "poa-date");
+      dateWrap.append(el("span", "6", "poa-pin"), document.createTextNode(sampleMode ? "2026년 12월 31일" : "____년 __월 __일"));
+      const stampWrap = el("span", null, "poa-sign-bar");
+      stampWrap.style.marginTop = "0";
+      stampWrap.append(
+        el("span", "7", "poa-pin"),
+        document.createTextNode("*위임하는 고객"),
+        el("span", sampleMode ? "법인 인감 날인" : "법인 인감 (인)", sampleMode ? "poa-stamp-circle" : "poa-sign-box")
+      );
+      footRow.append(dateWrap, stampWrap);
+      foot.append(footRow);
+      sheet.append(foot);
+      return sheet;
+    }
+    function buildExpansionPanel() {
+      const X = LINE_EXPANSION;
+      const sec = disclosure(`★ 법인 회선 증설 A to Z (${EXP_BASE})`, "field-expansion");
+      const meta = el("div", null, "qna-meta-row");
+      meta.append(el("span", EXP_BASE, "badge badge-navy"), el("span", X.source, "fine-print"));
+      sec.body.append(meta, el("p", X.intro, "description"));
+      sec.body.append(el("h4", "① 먼저 증설 가능 여부 판단", "topic"));
+      const condList = el("ul", null, "guide-bullets");
+      X.conditions.forEach(text => condList.append(el("li", text)));
+      sec.body.append(condList);
+      sec.body.append(el("h4", "② 진행 순서", "topic"));
+      const flowList = el("ol", null, "visit-order-list");
+      X.flow.forEach(text => flowList.append(el("li", text)));
+      sec.body.append(flowList);
+      const pathSec = disclosure(`③ 유큐브·확인 경로 (${EXP_BASE})`);
+      X.paths.forEach(([label, path, attach]) => {
+        const c = el("div", null, "case-card");
+        c.append(el("h4", label));
+        line(c, "경로", path);
+        if (attach) line(c, "첨부", attach);
+        pathSec.body.append(c);
+      });
+      addBackToList(pathSec, sec.panel, "← 증설 A to Z 목록으로 돌아가기");
+      sec.body.append(pathSec.panel);
+      const apprSec = disclosure(`④ 결재선 (${EXP_BASE} · 담당자 표기)`);
+      X.approvals.forEach(a => {
+        const c = el("div", null, "case-card");
+        const head = el("div", null, "case-card-head");
+        head.append(el("span", a.type, "badge"), el("span", a.range, "case-count-badge"));
+        c.append(head);
+        line(c, "품의 제목", a.title);
+        line(c, "결재", a.flow);
+        line(c, "수신처", a.receiver);
+        const row = el("div", null, "inline-copy-row");
+        row.append(action("품의 제목 복사", () => copyText(a.title, null, "품의 제목을 복사했습니다."), "btn btn-sm"));
+        c.append(row);
+        apprSec.body.append(c);
+      });
+      apprSec.body.append(el("p", X.approvalNote, "fine-print"));
+      addBackToList(apprSec, sec.panel, "← 증설 A to Z 목록으로 돌아가기");
+      sec.body.append(apprSec.panel);
+      const attSec = disclosure("⑤ 통신지 첨부 파일 (대표자 5개 · 대리인 7개)");
+      const attList = el("ol", null, "visit-order-list");
+      X.attachments.forEach(text => attList.append(el("li", text)));
+      attSec.body.append(attList, el("p", X.attachNote, "note-strong"));
+      addBackToList(attSec, sec.panel, "← 증설 A to Z 목록으로 돌아가기");
+      sec.body.append(attSec.panel);
+      const insSec = disclosure("⑥ 법인요금보증보험 · 보증보험료");
+      const feeCard = el("div", null, "case-card");
+      feeCard.append(el("h4", "보증보험료 (회선당)"));
+      X.insuranceFees.forEach(([k, v]) => line(feeCard, k, v));
+      feeCard.append(el("p", X.insuranceFeeNote, "fine-print"));
+      const tgtCard = el("div", null, "case-card");
+      tgtCard.append(el("h4", "법인 유형별 가입 기준"));
+      X.insuranceTargets.forEach(([k, v]) => line(tgtCard, k, v));
+      insSec.body.append(feeCard, tgtCard);
+      const insList = el("ul", null, "guide-bullets");
+      X.insurance.forEach(text => insList.append(el("li", text)));
+      insSec.body.append(insList, el("p", X.insuranceNote, "note-strong"));
+      addBackToList(insSec, sec.panel, "← 증설 A to Z 목록으로 돌아가기");
+      sec.body.append(insSec.panel);
+      const rejSec = disclosure("⑦ 반려·비정상 처리 예방");
+      const rejList = el("ul", null, "guide-bullets");
+      X.rejects.forEach(text => rejList.append(el("li", text)));
+      rejSec.body.append(rejList);
+      addBackToList(rejSec, sec.panel, "← 증설 A to Z 목록으로 돌아가기");
+      sec.body.append(rejSec.panel);
+      const expQnaItems = FIELD_QNA.filter(q => q.category === "증설·보증보험");
+      const expQnaSec = disclosure(`⑧ 회선 증설 Q&A (${expQnaItems.length}건)`, "exp-qna");
+      expQnaItems.forEach(entry => {
+        const item = disclosure(entry.question);
+        item.body.append(el("p", entry.answer), el("p", `${entry.tag} · ${entry.updatedAt}`, "fine-print"));
+        expQnaSec.body.append(item.panel);
+      });
+      addBackToList(expQnaSec, sec.panel, "← 증설 A to Z 목록으로 돌아가기");
+      sec.body.append(expQnaSec.panel);
+      const acts = el("div", null, "actions");
+      acts.append(
+        action("증설 문의 양식 채우기", () => showInquiry(1, 1, false), "btn btn-primary"),
+        action("8번 증설 카드", () => openCard(8), "btn")
+      );
+      sec.body.append(acts);
+      return sec.panel;
+    }
+    // v2.11 U CUBE 가이드 (출처: 소규모 법인 고객 활동 가이드 2026.07.29 · 증설 A to Z · 홈 현장 가이드)
+    const UCUBE_GUIDE = [
+      { title: "① 가입정보조회 (U CUBE 기본 화면)", rows: [
+        ["화면", "U CUBE 로그인 시 열리는 기본 화면 · 상단 '가입정보조회' 탭 (별도 메뉴 진입 없음)"],
+        ["조회", "왼쪽 상단에서 모바일 · 홈 · 홈 멀티라인 · 기업 선택 → 고객명 · 가입번호 · 청구계정번호 · 상품번호 등 입력 → [고객조회]"],
+        ["계약 선택", "계약정보 목록에서 해당 회선을 더블클릭해 선택 (명의변경 등 다음 업무 화면은 이 선택이 있어야 진행)"],
+        ["바로 확인할 항목", "납부/청구정보 요약 (청구계정총요금(미납포함) · 연체요금 · 납부방법) · 상품계약 요약 (요금제 · 약정) · 단말정보"]
+      ], note: "왼쪽 고객 정보에서 사업자번호 · 법인번호 · 개인/법인 구분도 함께 확인할 수 있습니다." },
+      { title: "② 고객정보사전조회 (F4)", rows: [
+        ["서비스유형", "모바일 · 인터넷 · 인터넷전화 · 방송 · 기업서비스 · M2M · 기업보증보험 중 선택"],
+        ["조회사유", "신규개통을 위한 사전조회 · 명의변경을 위한 사전조회 · 기타"],
+        ["법인 조회", "고객유형 '단체' 선택 → 고객/대표자명 · 법인번호 · 사업자번호 입력 → [검색]"],
+        ["홈서비스 법인", "서비스유형 홈 계열 선택 · 고객유형 단체 → 인터넷 개통 회선 수 확인"]
+      ], note: "기업서비스 조회 시 '부도/휴폐업'이 불가로 나오면 신규가입이 제한됩니다. (그 외 항목의 '불가'는 신규가입 가능)" },
+      { title: "③ 회선 증설 전 사전조회 (F4 결과값)", rows: [
+        ["현재 개통 회선 수", "사전조회 결과값 '회선제한여부' · 결과상세메시지"],
+        ["법인 보증보험 한도", "사전조회 결과값 '법인보증보험'"],
+        ["할부 가능 회선 수", "사전조회 결과값 '보증보험할부가입가능여부'"],
+        ["법인 유형(기업형태)", "사전조회 결과값 > 사업자휴폐업조회 '기업형태' (상장 · 공공기관 등은 법인보증보험 가입 비대상)"],
+        ["연체 여부", "U CUBE > 일괄연체조회 (연체 값이 있으면 1회선도 개통 불가)"],
+        ["회선 초과 시", "'개통회선수(모바일)가 초과회선'이면 U CUBE > 고객회선수제한해제 (특수권한자) 처리 후 추가 개통"]
+      ], note: "사전조회 캡처 3종(개통회선 · 법인보증보험 · 할부회선)은 통신지 첨부 1~3으로 사용합니다. 증설된 회선은 요청점 코드에서만 개통됩니다." },
+      { title: "④ 요금 조회 · 납부 — 청수미관리 (F5)", rows: [
+        ["조회 유형", "상품번호 · 고객번호 · 사업자번호 · 청구계정번호 · 가입번호 · ONE ID 중 선택 → 번호 입력 → [검색]"],
+        ["계약정보", "청구계정에 묶인 회선별 상태 (개통 · 신규 · 설치변경 등)"],
+        ["청구금액현황", "월별 당월청구금액 · 납부금액 · 미납금액 · 상태 (완납 등)"],
+        ["상세청구항목", "기본료 · 할인 · 부가세 · 이번달 요금 · 미납 요금 · 총 납부할 금액"],
+        ["하단 탭", "요금납부 (즉시납부 / 다음달청구납부 · 카드 · 간편결제 등) · 수납이력 · 요금조회 · 청구서/내역서발행"]
+      ], note: "사업자번호로 조회하면 해당 법인의 청구계정을 한 번에 확인할 수 있습니다." },
+      { title: "⑤ 명의변경 — 가입/결합단위 명의변경", rows: [
+        ["1. 계약 선택", "가입정보조회에서 대상 계약을 더블클릭해 선택 (미선택 시 '고객번호를 찾지 못했습니다' 오류)"],
+        ["2. 양도 고객정보", "자동 표시 확인 → 양도 후 연락처 입력"],
+        ["3. 양수 고객 검색", "청구계정번호 · 법인/외국인번호 · 고객명+주민번호 · 고객번호 · 사업자번호 중 선택해 검색 → 양도자와의 관계 선택"],
+        ["4. 정보 확인", "청구/납부정보 · 가입정보 · 부가세정보 (사업자번호 · 사업장명 · 대표자명 등)"],
+        ["5. 신청자정보", "신청인명 · 전화번호 · 명의자와의 관계 · 예금주와의 관계 · 명의변경 사유 선택"],
+        ["6. 스캔 · 저장", "스캔 영역에서 서류 등록 (스캔등록 · FAX전송 · 가족관계 전자증명) → 메모 입력 → [저장]"],
+        ["통신지가 필요한 경우", "월 2회 초과 · 3개월 통화량 없는 명의변경: 직영점 기준 기안 점장/FM → 합의 영업팀회계 · 담당RM → 수신 점장/FM"]
+      ], note: "구비서류는 서류·CS의 4번 '법인 명의변경 추가 증빙서류' 카드를 확인하세요. 사유별 증빙 + 제3기관 증빙서류가 함께 필요합니다." },
+      { title: "⑥ 법인폰 본인확인 · 관리자 계정 조회", rows: [
+        ["관리자 계정 보유 확인", "모바일서비스 > 관리 > 법인폰 본인확인 관리 > 법인폰관리자 권한신청 검수 > 사업자등록번호 · 법인명 · 법인전화번호 중 입력 → 관리자 권한 승인 여부 확인"],
+        ["본인확인 서비스 신청", "직영점: U CUBE에서 신청 · 파트너: 홈페이지 신청 지원 (파트너는 CS 처리 권한 없음)"],
+        ["관리자 계정이 없을 때", "법인 담당자가 홈페이지에서 관리자 계정을 먼저 신청 (법인 공동인증서 · 관리자 신분증 사본 · 재직증명서 7일 이내)"]
+      ], note: "실사용자가 본인확인 서비스를 신청하면 법인 관리자에게 신청 접수 SMS가 발송됩니다." },
+      { title: "⑦ 개통 시 확인", rows: [
+        ["보증보험료", "개통 시 U CUBE 팝업에서 최종 금액 확인 (일반 요금제 회선당 44,660원 · 데이터 전용 11,165원)"],
+        ["보증보험 SKIP", "공공기관 · 상장 · 대기업 및 계열사는 전자공시(dart.fss.or.kr) 확인 후 SKIP 요청 통신지 (직영점: 기안 점장/FM → 합의 영업팀회계 → 승인 영업팀장)"],
+        ["단말 세금계산서", "U CUBE에서 세금계산서 조회 불가 · 파트너 개통 건은 별도 발급 절차 필요"]
+      ], note: "결재선은 2026년 통신지 결재선 양식 기준이며 담당자 이름은 표기하지 않습니다." }
+    ];
+    function buildUcubePanel() {
+      const sec = disclosure(`★ U CUBE 가이드 (${EXP_BASE})`, "field-ucube");
+      sec.body.append(el("p", "현장에서 자주 쓰는 U CUBE 조회 경로를 업무별로 모았습니다.", "description"));
+      UCUBE_GUIDE.forEach(group => {
+        const item = disclosure(group.title);
+        group.rows.forEach(([label, value]) => line(item.body, label, value));
+        if (group.note) item.body.append(el("p", group.note, "fine-print"));
+        addBackToList(item, sec.panel, "← U CUBE 목록으로 돌아가기");
+        sec.body.append(item.panel);
+      });
+      const acts = el("div", null, "actions");
+      acts.append(
+        action("증설 A to Z 보기", () => showPage("field", { section: "expansion", soloSection: true }), "btn btn-sm"),
+        action("U CUBE 경로 문의하기", () => { resetInquiry(); showPage("help", { resetScroll: true }); }, "btn btn-sm btn-outline-magenta")
+      );
+      sec.body.append(acts);
+      return sec.panel;
+    }
+    // v2.16 실전 가이드 검색: 일부 핵심 단어로 섹션·세부 항목 필터
+    let fieldSearchOpened = [];
+    function fieldSummaryText(d) {
+      const sm = d.querySelector(":scope > summary");
+      return sm ? sm.textContent : "";
+    }
+    function filterFieldDetails(d, q) {
+      const kids = Array.from(d.querySelectorAll(":scope > .details-body > details, :scope > .details-body details"))
+        .filter(k => k.parentElement.closest("details") === d);
+      if (searchScore([fieldSummaryText(d)], q) > 0) {
+        kids.forEach(k => unhideFieldTree(k));
+        if (!d.open) { d.open = true; fieldSearchOpened.push(d); }
+        return true;
+      }
+      let any = false;
+      kids.forEach(k => {
+        const ok = filterFieldDetails(k, q);
+        k.classList.toggle("fs-hide", !ok);
+        if (ok) any = true;
+      });
+      if (!any && searchScore([d.textContent], q) > 0) {
+        kids.forEach(k => unhideFieldTree(k));
+        any = true;
+      }
+      if (any && !d.open) { d.open = true; fieldSearchOpened.push(d); }
+      return any;
+    }
+    function unhideFieldTree(d) {
+      d.classList.remove("fs-hide");
+      d.querySelectorAll(".fs-hide").forEach(n => n.classList.remove("fs-hide"));
+    }
+    // v2.17 검색어 연노랑 강조 · 검색어 삭제 시 검색 전 상태 복원
+    let fieldSnapshot = null;
+    function clearFieldMarks() {
+      fieldRoot.querySelectorAll("mark.fs-mark").forEach(m => {
+        const parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+    function highlightField(q) { highlightIn(fieldRoot, q); }
+    function highlightIn(root, q) {
+      if (!root || !String(q || "").trim()) return;
+      const words = [q.trim(), ...searchTerms(q)].filter(w => w && w.length >= 1);
+      const uniq = Array.from(new Set(words)).sort((a, b) => b.length - a.length);
+      if (!uniq.length) return;
+      const re = new RegExp(uniq.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi");
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p || p.closest(".fs-hide, mark, script, style, button, textarea, input")) return NodeFilter.FILTER_REJECT;
+          re.lastIndex = 0;
+          return re.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const text = node.nodeValue;
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(text))) {
+          if (!m[0]) { re.lastIndex++; continue; }
+          frag.append(document.createTextNode(text.slice(last, m.index)));
+          const mk = document.createElement("mark");
+          mk.className = "fs-mark";
+          mk.textContent = m[0];
+          frag.append(mk);
+          last = m.index + m[0].length;
+        }
+        frag.append(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+    function runFieldSearch(query) {
+      const status = get("field-search-status");
+      const q = String(query || "").trim();
+      if (q && !fieldSnapshot) {
+        fieldSnapshot = {
+          open: Array.from(fieldRoot.querySelectorAll("details[open]")),
+          scroll: window.scrollY
+        };
+      }
+      clearFieldMarks();
+      fieldSearchOpened.forEach(d => { d.open = false; });
+      fieldSearchOpened = [];
+      fieldRoot.querySelectorAll(".fs-hide").forEach(n => n.classList.remove("fs-hide"));
+      if (!q) {
+        if (status) status.textContent = "";
+        if (fieldSnapshot) {
+          fieldRoot.querySelectorAll("details[open]").forEach(d => { d.open = false; });
+          fieldSnapshot.open.forEach(d => { d.open = true; });
+          const y = fieldSnapshot.scroll;
+          fieldSnapshot = null;
+          requestAnimationFrame(() => window.scrollTo(0, y));
+        }
+        return;
+      }
+      if (typeof setQnaCategory === "function") setQnaCategory("전체");
+      let count = 0;
+      fieldRoot.querySelectorAll(":scope > details").forEach(sec => {
+        const ok = filterFieldDetails(sec, q);
+        sec.classList.toggle("fs-hide", !ok);
+        if (ok) count++;
+      });
+      if (count) highlightField(q);
+      if (status) status.textContent = count ? `'${q}' 관련 섹션 ${count}개` : `'${q}' 검색 결과가 없습니다. 다른 단어로 검색해 보세요.`;
+    }
+    function clearFieldSearch() {
+      const input = get("field-search");
+      if (!input) return;
+      if (!input.value) { fieldSnapshot = null; return; }
+      input.value = "";
+      runFieldSearch("");
+    }
+    document.addEventListener("input", e => { if (e.target && e.target.id === "field-search") runFieldSearch(e.target.value); });
+    document.addEventListener("click", e => {
+      if (e.target.closest && e.target.closest("#field-search-reset")) { clearFieldSearch(); const i = get("field-search"); if (i) i.focus(); }
+    });
+    function renderCases() {
+      const casesRoot = get("cases-content");
+      if (!casesRoot) return;
+      const wrap = el("div", null, "cases-list");
+      wrap.append(el("p", `실제 유치 사례 ${FIELD_CONTENT.industry.approvedCases.length}건 · 담당자 실명은 '담당 FM'으로 최소화 표기`, "description"));
+      FIELD_CONTENT.industry.approvedCases.forEach((entry, idx) => {
+        const card = el("article", null, "case-card");
+        const head = el("div", null, "case-card-head");
+        head.append(
+          el("span", `사례 ${idx + 1}`, "badge"),
+          el("span", entry.count, "case-count-badge"),
+          el("span", entry.strategy, "fine-print")
+        );
+        card.append(head, el("h4", entry.title));
+        line(card, "접근 과정", entry.approach);
+        line(card, "고객 니즈", entry.need);
+        line(card, "제안 내용", entry.proposal);
+        line(card, "결과", entry.outcome);
+        const tk = el("p", null, "case-takeaway");
+        tk.append(el("strong", "현장 포인트: "), document.createTextNode(entry.takeaway));
+        card.append(tk);
+        wrap.append(card);
+      });
+      const caseReportRow = el("div", null, "inline-copy-row");
+      caseReportRow.style.marginTop = "12px";
+      caseReportRow.append(
+        action("새 사례 제보 양식 복사", () => copyText(CASE_REPORT_TEMPLATE, null, "사례 제보 양식을 복사했습니다."), "btn btn-sm btn-primary"),
+        action("문의 탭에서 작성", () => applyCaseReportToInquiry(), "btn btn-sm")
+      );
+      wrap.append(caseReportRow);
+      casesRoot.replaceChildren(wrap);
+    }
+    function renderFieldContent() {
+      const qnaSec = disclosure(`1. 현장 직원 실전 Q&A (${FIELD_QNA.length}건 · 업데이트)`, "field-qna");
+      const qnaMeta = el("div", null, "qna-meta-row");
+      qnaMeta.append(
+        el("span", `최근 업데이트: ${APP_CONFIG.qnaUpdatedAt}`, "badge badge-navy"),
+        action("+ 새 Q&A 제보하기", () => applyQnaReportToInquiry(), "btn btn-sm btn-outline-magenta")
+      );
+      qnaSec.body.append(
+        qnaMeta,
+        el("p", "실제 유치·영업 시도 중 직원이 자주 막힌 질문을 계속 모아 업데이트합니다. 미확인 기준은 공식 채널에서 재확인 후 추가합니다.", "description")
+      );
+      const qnaCats = ["전체", ...Array.from(new Set(FIELD_QNA.map(q => q.category)))];
+      const qnaChips = el("div", null, "qna-chips");
+      const qnaListWrap = el("div");
+      const qnaNow = el("p", "", "qna-now");
+      qnaNow.style.cssText = "margin:10px 0 6px;padding:10px 12px;border-radius:10px;background:#fdeef5;color:#b0005f;font-weight:700;font-size:14px;";
+      const drawQnaList = () => {
+        if (activeQnaCategory === "전체") {
+          qnaNow.hidden = true;
+        } else {
+          const cnt = FIELD_QNA.filter(q => q.category === activeQnaCategory).length;
+          qnaNow.hidden = false;
+          qnaNow.textContent = `지금 보는 Q&A: ${activeQnaCategory} (${cnt}건) · 전체를 보려면 '전체'를 누르세요`;
+        }
+        qnaChips.querySelectorAll("button").forEach(b => {
+          b.setAttribute("aria-pressed", String(b.dataset.qnaCat === activeQnaCategory));
+        });
+        const items = activeQnaCategory === "전체"
+          ? FIELD_QNA
+          : FIELD_QNA.filter(q => q.category === activeQnaCategory);
+        const frag = document.createDocumentFragment();
+        items.forEach(entry => {
+          const item = disclosure(entry.question);
+          const tagRow = el("div", null, "qna-item-head");
+          tagRow.append(
+            el("span", entry.category, "badge"),
+            el("span", `${entry.tag} · ${entry.updatedAt}`, "fine-print")
+          );
+          item.body.append(tagRow, el("p", entry.answer));
+          frag.append(item.panel);
+        });
+        qnaListWrap.replaceChildren(frag);
+      };
+      qnaCats.forEach(cat => {
+        const b = action(cat, () => {
+          activeQnaCategory = cat;
+          drawQnaList();
+        }, "btn");
+        b.dataset.qnaCat = cat;
+        b.setAttribute("aria-pressed", String(cat === activeQnaCategory));
+        qnaChips.append(b);
+      });
+      qnaSec.body.append(qnaChips, qnaNow, qnaListWrap);
+      drawQnaList();
+      setQnaCategory = cat => {
+        activeQnaCategory = qnaCats.includes(cat) ? cat : "전체";
+        drawQnaList();
+      };
+      qnaSec.body.append(el("p", "실제 영업 시 궁금했던 점이나 해결 경험을 '새 Q&A 제보하기'로 보내주시면 다음 버전에 바로 추가합니다.", "note-strong"));
+      const docs = disclosure("2. 법인 위임장 실제 양식 · 작성법", "field-documents");
+      const docsJump = el("div", null, "jump-chip-row");
+      docsJump.append(
+        action("현장 Q&A 보기 ›", () => showPage("field", { section: "qna", soloSection: true }), "btn btn-sm btn-outline-magenta"),
+        action("기본 FAQ 보기 ›", () => showPage("field", { section: "faq", soloSection: true }), "btn btn-sm")
+      );
+      docs.body.append(
+        docsJump,
+        el("p", "실제 LG U+ 범용 위임장 구조를 그대로 옮겨 법인 작성 시 헷갈리는 칸(①~⑦)을 정리했습니다.", "description")
+      );
+      let poaSampleMode = true;
+      const toggleWrap = el("div", null, "poa-toggle");
+      const btnBlank = button("빈 양식 + 번호 안내", "btn");
+      const btnSample = button("법인 예시 채움", "btn");
+      const sheetHost = el("div");
+      const syncPoaSheet = () => {
+        btnBlank.setAttribute("aria-pressed", String(!poaSampleMode));
+        btnSample.setAttribute("aria-pressed", String(poaSampleMode));
+        sheetHost.replaceChildren(buildRealPoaSheet(poaSampleMode));
+      };
+      btnBlank.addEventListener("click", () => { poaSampleMode = false; syncPoaSheet(); });
+      btnSample.addEventListener("click", () => { poaSampleMode = true; syncPoaSheet(); });
+      toggleWrap.append(btnBlank, btnSample);
+      docs.body.append(
+        toggleWrap,
+        sheetHost,
+        el("p", "※ 작성 방법 안내용 참고 구조입니다. 실제 접수에는 최신 공식 위임장 양식을 출력해 사용하세요.", "poa-meta-cap")
+      );
+      syncPoaSheet();
+      docs.body.append(el("h4", "범용 위임장 → 법인 작성 시 꼭 보완할 6가지", "topic"));
+      const gapList = el("ul", null, "poa-gap-list");
+      [
+        ["① 업무 선택 — 회선 증설·유심교체 칸 없음", "별도 체크란이 없으므로 [기타]에 체크하고 아래 ④ 업무 내용 칸에 '회선 증설 N회선' 등 구체 기재하세요."],
+        ["② 위임하는 고객 — 대표자 생년월일 대신 사업자번호", "법인 업무는 대표자 개인 이름이 아니라 [법인명]과 [사업자등록번호]를 사업자등록증과 일치하게 기재하세요."],
+        ["③ 대리인 관계 구체 기재", "방문 직원의 신분증 정보·휴대폰을 적고, 관계 칸에 '직원(소속 부서)' 등 구체 관계를 기재하세요."],
+        ["⑤ 개인정보 활용동의 서명 누락 주의", "하단 대리인 서명란(*위임받는 고객 서명/인)에 방문 대리인의 서명·날인이 빠지기 쉽습니다."],
+        ["⑥ 작성일 포함 7일 유효", "실제 양식 기준 작성일 포함 7일까지 유효합니다. '당일만 위임 가능' 명시 시 당일 한정으로만 인정됩니다."],
+        ["⑦ 본인서명사실확인서 대체 문구 주의 · 지점 업무", "원문의 서명·본인서명사실확인서 대체 안내와 달리, 일반 법인은 법인 인감 날인 + 법인 인감증명서(60일 이내)를 준비하세요. 지점 방문도 본점 기준으로 작성합니다."]
+      ].forEach(([hd, desc]) => {
+        const li = el("li");
+        li.append(el("strong", hd + ": "), document.createTextNode(desc));
+        gapList.append(li);
+      });
+      docs.body.append(gapList);
+      docs.body.append(el("h4", "④ '위임하는 업무 내용' 복사 문구 (원탭)", "topic"));
+      POA_WORK_SNIPPETS.forEach(([label, snippet]) => {
+        const cc = el("div", null, "poa-copy-card");
+        const ct = el("div", null, "poa-copy-text");
+        ct.append(el("strong", label), document.createTextNode(snippet));
+        cc.append(ct, action("복사", () => copyText(snippet, null, `${label} 문구를 복사했습니다.`), "btn btn-sm"));
+        docs.body.append(cc);
+      });
+      docs.body.append(el("p", "실제 작성된 위임장·신분증·인감 이미지는 예시로 게시하거나 오픈채팅방에 올리지 마세요. 기준일: 2026.12.31", "note-strong"));
+      const industry = disclosure("3. 업종별 접근 팁 · 첫 멘트", "field-industry");
+      industry.body.append(el("p", "업종별 첫 멘트는 바로 복사해 문자·상담에 참고할 수 있습니다.", "description"));
+      for (const card of FIELD_CONTENT.industry.cards) {
+        const item = disclosure(card.title);
+        line(item.body, "확인할 것", card.approach);
+        line(item.body, "첫 멘트", card.opening);
+        const copyRow = el("div", null, "inline-copy-row");
+        copyRow.append(action("첫 멘트 복사", () => copyText(card.opening, null, "첫 멘트를 복사했습니다."), "btn btn-sm"));
+        item.body.append(copyRow);
+        line(item.body, "다음 행동", card.next, "channel");
+        industry.body.append(item.panel);
+      }
+      const faq = disclosure(`4. 초보 파트너 단골 FAQ (${FIELD_CONTENT.faq.length}건)`, "field-faq");
+      const faqJump = el("div", null, "jump-chip-row");
+      faqJump.append(
+        action("현장 직원 실전 Q&A 보기 ›", () => showPage("field", { section: "qna", soloSection: true }), "btn btn-sm btn-outline-magenta"),
+        action("위임장 실제 양식 ›", () => showPage("field", { section: "documents", soloSection: true }), "btn btn-sm")
+      );
+      faq.body.append(faqJump);
+      FIELD_CONTENT.faq.forEach((entry, index) => {
+        const item = disclosure(`${index + 1}. ${entry.question}`);
+        item.body.append(el("p", entry.answer));
+        faq.body.append(item.panel);
+      });
+      const escalation = disclosure("5. 예외 업무 이관 · 문의 양식", "field-escalation");
+      const data = FIELD_CONTENT.escalation;
+      escalation.body.append(el("p", data.caution, "note-strong"));
+      for (const [task, ...channels] of data.rows) {
+        const item = disclosure(task);
+        channels.forEach((value, index) => {
+          line(item.body, data.columns[index], value, "channel");
+        });
+        escalation.body.append(item.panel);
+      }
+      escalation.body.append(action("입력형 문의 양식 열기", () => {
+        resetInquiry();
+        showPage("help", { resetScroll: true });
+      }, "btn btn-primary full"));
+      fieldRoot.replaceChildren(
+        buildExpansionPanel(), buildUcubePanel(), qnaSec.panel, docs.panel, industry.panel, faq.panel, escalation.panel, ...buildConsultPanels()
+      );
+    }
+    function buildConsultPanels() {
+      const consult = disclosure("6. 상대별 첫 상담 질문", "field-consult");
+      const scenario = el(
+        "p",
+        "예시 상황: 여수 현장업체에서 교대 중 문의를 놓쳐 업무폰 1회선을 추가하려고 합니다.",
+        "description"
+      );
+      scenario.id = "demo-scenario";
+      scenario.hidden = true;
+      const roles = el("div", null, "actions demo-options");
+      roles.id = "demo-roles";
+      roles.setAttribute("role", "group");
+      roles.setAttribute("aria-label", "상담 상대");
+      CONSULT_ROLES.forEach((role, index) => {
+        roles.append(action(role.name, () => chooseRole(index)));
+      });
+      const question = el("div", null, "demo-info");
+      question.id = "demo-question";
+      question.setAttribute("aria-live", "polite");
+      consult.body.append(
+        scenario, roles, question,
+        action("방문 예약 체크", () => showPage("field", { section: "visit" }), "btn btn-primary")
+      );
+      const inbound = disclosure("7. 찾아오는 법인고객 받기", "field-inbound");
+      inbound.body.append(el("p", "첫 게시글 주제: 법인폰 개통 전 준비사항"));
+      line(inbound.body, "네이버 플레이스", "매장에서 실제 처리 가능한 법인 업무와 상담 가능 시간을 표시합니다.");
+      line(inbound.body, "블로그", "업무 안내 → 준비서류 → 방문 전 확인 → 상담 예약 순서로 안내합니다.");
+      line(inbound.body, "예약", "요청 업무와 방문인 유형을 사전 확인하고, 처리 가능한 담당자와 일정을 잡습니다.");
+      const inboundActions = el("div", null, "actions");
+      inboundActions.append(action("방문 전 체크 열기", () => showPage("field", { section: "visit" })));
+      inbound.body.append(inboundActions);
+      const visit = disclosure("8. 한 번에 처리하는 방문 예약 안내", "field-visit");
+      addSelect(visit.body, "demo-task", "요청 업무", VISIT_TASKS.map(task => task.name));
+      addSelect(visit.body, "demo-visitor", "방문인 유형", VISITORS.map(visitor => visitor.name));
+      const visitBody = el("div");
+      visitBody.id = "demo-visit-body";
+      visit.body.append(visitBody);
+      return [consult.panel, inbound.panel, visit.panel];
+    }
+    function addSelect(root, id, labelText, values, onChange) {
+      const label = el("label", labelText, "demo-label");
+      const select = el("select", null, "field");
+      select.id = id;
+      label.htmlFor = id;
+      values.forEach(value => select.append(el("option", value)));
+      select.addEventListener("change", onChange || refreshVisit);
+      root.append(label, select);
+      return select;
+    }
+    function chooseRole(index) {
+      const role = CONSULT_ROLES[index];
+      Array.from(get("demo-roles").children).forEach((btn, i) => {
+        btn.setAttribute("aria-pressed", String(index === i));
+      });
+      const target = get("demo-question");
+      target.replaceChildren();
+      line(target, `${role.name}에게 묻기`, `“${role.question}”`);
+      line(target, "다음 행동", role.next);
+    }
+    function refreshVisit() {
+      const taskIndex = get("demo-task").selectedIndex;
+      const visitorIndex = get("demo-visitor").selectedIndex;
+      const task = VISIT_TASKS[taskIndex];
+      const visitor = VISITORS[visitorIndex];
+      const text = task.tip + (taskIndex === 2 ? "" : " " + visitor.tip);
+      const ol = el("ol", null, "visit-order-list");
+      VISIT_CHECKS.forEach(item => ol.append(el("li", item)));
+      const actions = el("div", null, "actions");
+      const visitorLink = visitorIndex === 3
+        ? "방문인 사전 확인(6번)"
+        : `방문인 구비서류(${visitor.card}번)`;
+      actions.append(
+        action(visitorLink, () => openCard(visitor.card)),
+        action(task.link, () => openCard(task.card)),
+        action(
+          "문의 양식 채우기",
+          () => showInquiry(taskIndex, visitorIndex, scenarioActive && taskIndex === 1),
+          "btn btn-primary"
+        )
+      );
+      get("demo-visit-body").replaceChildren(
+        el("p", text, "demo-info"),
+        el("h4", "방문 전 확인 순서", "topic"),
+        ol,
+        actions
+      );
+    }
+    function startConsult() {
+      scenarioActive = true;
+      get("demo-scenario").hidden = false;
+      chooseRole(1);
+      get("demo-task").selectedIndex = 1;
+      get("demo-visitor").selectedIndex = 1;
+      refreshVisit();
+      showPage("field", {
+        section: "consult",
+        returnPage: "steps",
+        returnCard: "first-consult-entry",
+        returnLabel: "← 상담 SOP(첫 상담 체험)로 돌아가기"
+      });
+    }
+    function resetConsult() {
+      scenarioActive = false;
+      get("demo-scenario").hidden = true;
+      chooseRole(0);
+      get("demo-task").selectedIndex = 0;
+      get("demo-visitor").selectedIndex = 0;
+      refreshVisit();
+    }
+    // 입력형 문의 양식
+    function buildInquiryTextFromForm() {
+      const industry = (get("inq-industry")?.value || "").trim() || "[예: 학원 / 주류 유통 / 복지관]";
+      const task = get("inq-task")?.value || "신규 개통";
+      const entity = get("inq-entity")?.value || "법인";
+      const curLines = (get("inq-cur-lines")?.value || "").trim() || "미확인";
+      const reqLines = (get("inq-req-lines")?.value || "").trim() || "미정";
+      const visitor = get("inq-visitor")?.value || "미정";
+      const checked = (get("inq-checked")?.value || "").trim() || "[예: 위임장 준비 여부 확인]";
+      const question = (get("inq-question")?.value || "").trim() || "[예: 추가 증빙이 필요한 유형인가요?]";
+      return [
+        "[소규모 법인영업 업무 문의]",
+        `업종: ${industry}`,
+        `업무 유형: ${task}`,
+        `가입 유형: ${entity}`,
+        `현재 회선 수: ${curLines}`,
+        `요청 회선 수: ${reqLines}`,
+        `방문인 유형: ${visitor}`,
+        `확인한 내용: ${checked}`,
+        `확인할 질문: ${question}`,
+        "※ 고객사명, 고객·직원 이름, 전화번호, 회선번호, 카드정보, 서류·인감 사진은 기재하지 않습니다."
+      ].join("\n");
+    }
+    function syncInquiryTextarea(force) {
+      const ta = get("inquiry-template");
+      if (!ta) return;
+      if (force || !manualInquiryEdited) {
+        ta.value = buildInquiryTextFromForm();
+        manualInquiryEdited = false;
+        const hint = get("inq-sync-hint");
+        if (hint) hint.textContent = "입력값이 문구에 자동 반영됩니다. 아래 칸을 직접 수정해도 됩니다.";
+      }
+    }
+    function resetInquiry() {
+      const ids = ["inq-industry", "inq-cur-lines", "inq-req-lines", "inq-checked", "inq-question"];
+      ids.forEach(id => { if (get(id)) get(id).value = ""; });
+      if (get("inq-task")) get("inq-task").selectedIndex = 0;
+      if (get("inq-entity")) get("inq-entity").selectedIndex = 0;
+      if (get("inq-visitor")) get("inq-visitor").selectedIndex = 0;
+      document.querySelectorAll("#inq-industry-chips button").forEach(b => b.setAttribute("aria-pressed", "false"));
+      manualInquiryEdited = false;
+      syncInquiryTextarea(true);
+      const st = get("demo-copy-status");
+      if (st) st.textContent = "";
+    }
+    function applyCaseReportToInquiry() {
+      const ta = get("inquiry-template");
+      if (ta) {
+        ta.value = CASE_REPORT_TEMPLATE;
+        manualInquiryEdited = true;
+        const hint = get("inq-sync-hint");
+        if (hint) hint.textContent = "유치 사례 제보(익명) 양식이 입력되었습니다. 내용을 수정한 뒤 복사해 주세요.";
+      }
+      const st = get("demo-copy-status");
+      if (st) st.textContent = "";
+      showPage("help", { resetScroll: true });
+    }
+    function applyQnaReportToInquiry() {
+      const ta = get("inquiry-template");
+      if (ta) {
+        ta.value = QNA_REPORT_TEMPLATE;
+        manualInquiryEdited = true;
+        const hint = get("inq-sync-hint");
+        if (hint) hint.textContent = "현장 직원 Q&A 업데이트 제보 양식이 입력되었습니다. 내용을 채워 복사해 주세요.";
+      }
+      const st = get("demo-copy-status");
+      if (st) st.textContent = "";
+      showPage("help", { resetScroll: true });
+    }
+    function showInquiry(taskIndex, visitorIndex, isDemo) {
+      const task = VISIT_TASKS[taskIndex];
+      const visitor = VISITORS[visitorIndex];
+      if (get("inq-industry")) get("inq-industry").value = isDemo ? "여수 현장 작업 업체(가상 예시)" : "";
+      if (get("inq-task")) {
+        const matchIdx = Array.from(get("inq-task").options).findIndex(o => o.value === task.name);
+        if (matchIdx >= 0) get("inq-task").selectedIndex = matchIdx;
+      }
+      if (get("inq-entity")) get("inq-entity").value = "법인";
+      if (get("inq-cur-lines")) get("inq-cur-lines").value = isDemo ? "1" : "";
+      if (get("inq-req-lines")) get("inq-req-lines").value = isDemo ? "1 (추가)" : "";
+      if (get("inq-visitor")) {
+        const vIdx = Array.from(get("inq-visitor").options).findIndex(o => o.value === visitor.name);
+        if (vIdx >= 0) get("inq-visitor").selectedIndex = vIdx;
+      }
+      if (get("inq-checked")) get("inq-checked").value = isDemo ? "교대 시 현장 연락 공백 확인" : "";
+      if (get("inq-question")) get("inq-question").value = task.inquiry;
+      manualInquiryEdited = false;
+      syncInquiryTextarea(true);
+      const st = get("demo-copy-status");
+      if (st) st.textContent = "";
+      showPage("help", { resetScroll: true });
+    }
+    function renderHelp() {
+      const root = get("help-content");
+      const formCard = el("section", null, "card");
+      formCard.append(el("h3", "문의 항목 선택 · 자동 작성"));
+      const indLabel = el("label", "업종 선택 또는 직접 입력", "demo-label");
+      indLabel.htmlFor = "inq-industry";
+      const indChips = el("div", null, "chip-group");
+      indChips.id = "inq-industry-chips";
+      const presetInds = ["주류·식자재", "어린이집", "복지관", "학원", "건설·자재"];
+      const indInput = el("input", null, "field");
+      indInput.id = "inq-industry";
+      indInput.type = "text";
+      indInput.placeholder = "직접 입력 (예: 식품 유통)";
+      indInput.addEventListener("input", () => {
+        indChips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.textContent === indInput.value.trim())));
+        syncInquiryTextarea(false);
+      });
+      presetInds.forEach(name => {
+        const chip = action(name, () => {
+          indInput.value = name;
+          indChips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === chip)));
+          syncInquiryTextarea(false);
+        }, "btn");
+        chip.setAttribute("aria-pressed", "false");
+        indChips.append(chip);
+      });
+      formCard.append(indLabel, indChips, indInput);
+      const g1 = el("div", null, "form-grid-2");
+      const wTask = el("div");
+      addSelect(wTask, "inq-task", "업무 유형", ["신규 개통", "회선 증설", "명의변경", "유심교체", "법인폰 본인확인", "납부수단·결합", "기타"], () => syncInquiryTextarea(false));
+      const wEnt = el("div");
+      addSelect(wEnt, "inq-entity", "가입 유형", ["법인", "개인사업자", "비영리·공공기관", "확인 중"], () => syncInquiryTextarea(false));
+      g1.append(wTask, wEnt);
+      formCard.append(g1);
+      const g2 = el("div", null, "form-grid-2");
+      const wCur = el("div");
+      const lCur = el("label", "현재 회선 수", "demo-label");
+      lCur.htmlFor = "inq-cur-lines";
+      const iCur = el("input", null, "field");
+      iCur.id = "inq-cur-lines";
+      iCur.type = "text";
+      iCur.inputMode = "numeric";
+      iCur.placeholder = "예: 0 또는 1";
+      iCur.addEventListener("input", () => syncInquiryTextarea(false));
+      wCur.append(lCur, iCur);
+      const wReq = el("div");
+      const lReq = el("label", "요청 회선 수", "demo-label");
+      lReq.htmlFor = "inq-req-lines";
+      const iReq = el("input", null, "field");
+      iReq.id = "inq-req-lines";
+      iReq.type = "text";
+      iReq.placeholder = "예: 1 (추가)";
+      iReq.addEventListener("input", () => syncInquiryTextarea(false));
+      wReq.append(lReq, iReq);
+      g2.append(wCur, wReq);
+      formCard.append(g2);
+      addSelect(formCard, "inq-visitor", "방문인 유형", ["본점 대표자", "본점 대리인", "지점 대표자·대리인", "미정"], () => syncInquiryTextarea(false));
+      const lChk = el("label", "확인한 내용 (선택)", "demo-label");
+      lChk.htmlFor = "inq-checked";
+      const iChk = el("input", null, "field");
+      iChk.id = "inq-checked";
+      iChk.type = "text";
+      iChk.placeholder = "예: 위임장 발급 예정 여부 확인";
+      iChk.addEventListener("input", () => syncInquiryTextarea(false));
+      formCard.append(lChk, iChk);
+      const lQ = el("label", "확인할 질문", "demo-label");
+      lQ.htmlFor = "inq-question";
+      const iQ = el("input", null, "field");
+      iQ.id = "inq-question";
+      iQ.type = "text";
+      iQ.placeholder = "예: 추가 증빙이 필요한 유형인가요?";
+      iQ.addEventListener("input", () => syncInquiryTextarea(false));
+      formCard.append(lQ, iQ);
+      const card = el("section", null, "card");
+      const label = el("label", "완성된 문의 문구 (직접 수정 가능)", "demo-label");
+      label.style.marginTop = "0";
+      const hint = el("p", "입력값이 문구에 자동 반영됩니다. 아래 칸을 직접 수정해도 됩니다.", "fine-print");
+      hint.id = "inq-sync-hint";
+      const template = el("textarea", null, "field");
+      template.id = "inquiry-template";
+      template.addEventListener("input", () => {
+        manualInquiryEdited = true;
+        hint.textContent = "문구를 직접 수정 중입니다. 위 입력값으로 덮어쓰려면 '입력값으로 다시 생성'을 누르세요.";
+      });
+      label.htmlFor = template.id;
+      const status = el("p", "", "status");
+      status.id = "demo-copy-status";
+      status.setAttribute("role", "status");
+      const copy = action("문의 양식 복사", () => {
+        copyText(template.value, status, "복사했습니다. 아래 오픈채팅방에 붙여넣어 주세요.");
+      }, "btn btn-primary full");
+      const choices = el("div", null, "actions");
+      choices.append(
+        action("입력값으로 다시 생성", () => syncInquiryTextarea(true), "btn btn-sm"),
+        action("여수 증설 예시", () => showInquiry(1, 1, true), "btn btn-sm"),
+        action("유치 사례 제보", () => applyCaseReportToInquiry(), "btn btn-sm"),
+        action("현장 Q&A 제보", () => applyQnaReportToInquiry(), "btn btn-sm"),
+        action("초기화", resetInquiry, "btn btn-sm")
+      );
+      const safeUrl = getSafeSupportUrl();
+      const nodes = [];
+      if (safeUrl) {
+        const topBar = el("div", null, "help-top-bar");
+        const topText = el("div", null, "help-top-bar-text");
+        topText.append(
+          el("strong", "양식을 이미 복사하셨나요?"),
+          document.createTextNode("별도 안내받은 참여코드로 바로 입장하세요.")
+        );
+        const topLink = el("a", "문의방 열기", "btn btn-primary btn-sm");
+        topLink.href = safeUrl;
+        topLink.target = "_blank";
+        topLink.rel = "noopener noreferrer";
+        topLink.style.whiteSpace = "nowrap";
+        topLink.style.flex = "none";
+        topBar.append(topText, topLink);
+        nodes.push(topBar);
+      }
+      const cardChildren = [label, hint, template, choices, copy];
+      if (safeUrl) {
+        const directLink = el("a", APP_CONFIG.supportLabel, "btn btn-outline-magenta full");
+        directLink.href = safeUrl;
+        directLink.target = "_blank";
+        directLink.rel = "noopener noreferrer";
+        directLink.style.marginTop = "8px";
+        cardChildren.push(
+          directLink,
+          el("p", "입장 시 별도 안내받은 참여코드를 입력해 주세요. 카카오톡 앱으로 바로 안 열리면 중간 화면에서 '카카오톡으로 열기'를 눌러 주세요.", "fine-print")
+        );
+      }
+      cardChildren.push(
+        status,
+        note("이 화면은 문의를 자동 발송하지 않습니다. 고객사명·개인정보·신분증·인감 사진은 절대 입력하거나 올리지 마세요.")
+      );
+      card.append(...cardChildren);
+      nodes.push(formCard, card);
+      root.replaceChildren(...nodes);
+      syncInquiryTextarea(true);
+    }
+    // 가상 키보드 열림 시 하단 고정 탭이 입력칸을 가리지 않도록 처리
+    function setupKeyboardGuard() {
+      if (!window.visualViewport) return;
+      const update = () => {
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
+        const shrunk = window.visualViewport.height < window.innerHeight * 0.74;
+        document.body.classList.toggle("keyboard-open", isTyping && shrunk);
+      };
+      window.visualViewport.addEventListener("resize", update);
+      document.addEventListener("focusin", update);
+      document.addEventListener("focusout", () => setTimeout(update, 120));
+    }
+    const homeSearch = get("home-search");
+    const homeSearchClear = get("home-search-clear");
+    const homeSearchForm = get("home-search-form");
+    if (homeSearch) {
+      homeSearch.addEventListener("input", () => syncClearBtn(homeSearch, homeSearchClear));
+    }
+    if (homeSearchClear) {
+      homeSearchClear.addEventListener("click", () => {
+        if (homeSearch) {
+          homeSearch.value = "";
+          syncClearBtn(homeSearch, homeSearchClear);
+          homeSearch.focus();
+        }
+      });
+    }
+    // v2.10 미리보기 등 '양식 제출'이 막힌 환경에서도 검색되도록 버튼·엔터키를 직접 처리
+    function runHomeSearch() {
+      const q = (homeSearch ? homeSearch.value : "").trim();
+      if (homeSearch) homeSearch.blur();
+      showPage("guide", { filter: "전체", searchQuery: q, resetScroll: true, clearReturn: true });
+      fromHomeSearch = Boolean(q);
+    }
+    const homeSearchBtn = get("home-search-btn");
+    if (homeSearchBtn) homeSearchBtn.addEventListener("click", runHomeSearch);
+    if (homeSearch) {
+      homeSearch.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.isComposing) {
+          event.preventDefault();
+          runHomeSearch();
+        }
+      });
+    }
+    if (homeSearchForm) {
+      homeSearchForm.addEventListener("submit", event => {
+        event.preventDefault();
+        runHomeSearch();
+      });
+    }
+    document.querySelectorAll("[data-chip-query]").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const q = chip.dataset.chipQuery || "";
+        if (homeSearch) {
+          homeSearch.value = q;
+          syncClearBtn(homeSearch, homeSearchClear);
+        }
+        showPage("guide", { filter: "전체", searchQuery: q, resetScroll: true, clearReturn: true });
+        fromHomeSearch = Boolean(q);
+      });
+    });
+    const openInstallBtn = get("open-install-guide");
+    if (openInstallBtn) {
+      openInstallBtn.addEventListener("click", () => {
+        showToast("메뉴(⋮/공유) → 홈 화면에 추가");
+      });
+    }
+    const homeOpenchatLink = get("home-openchat-link");
+    const homeHelpBanner = get("home-help-banner");
+    const safeHomeUrl = getSafeSupportUrl();
+    if (homeOpenchatLink && safeHomeUrl) {
+      homeOpenchatLink.href = safeHomeUrl;
+    } else if (homeOpenchatLink && homeHelpBanner) {
+      homeOpenchatLink.hidden = true;
+    }
+    document.querySelectorAll("[data-home-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.homeAction;
+        if (act === "docs") {
+          showPage("guide", { filter: "서류", resetScroll: true, clearReturn: true });
+        } else if (act === "cs") {
+          showPage("guide", { filter: "CS", resetScroll: true, clearReturn: true });
+        } else if (act === "cases") {
+          showPage("field", {
+            section: "cases",
+            soloSection: true,
+            returnPage: "home",
+            returnLabel: "← 홈으로 돌아가기"
+          });
+        } else if (act === "ucube") {
+          showPage("field", {
+            section: "ucube",
+            soloSection: true,
+            returnPage: "home",
+            returnLabel: "← 홈으로 돌아가기"
+          });
+        } else if (act === "faq") {
+          showPage("field", {
+            section: "faq",
+            soloSection: true,
+            returnPage: "home",
+            returnLabel: "← 홈으로 돌아가기"
+          });
+        } else if (act === "qna") {
+          showPage("field", {
+            section: "qna",
+            soloSection: true,
+            returnPage: "home",
+            returnLabel: "← 홈으로 돌아가기"
+          });
+        } else if (act === "qna-report") {
+          applyQnaReportToInquiry();
+        } else if (act === "help" || act === "inquiry") {
+          showPage("help", { clearReturn: true });
+        } else if (act === "notice") {
+          showPage("guide", {
+            filter: "CS",
+            card: 7,
+            returnPage: "home",
+            returnLabel: "← 홈으로 돌아가기"
+          });
+        } else if (act === "steps") {
+          showPage("steps", { resetScroll: true });
+        } else if (act === "poa") {
+          showPage("field", {
+            section: "documents",
+            soloSection: true,
+            returnPage: "home",
+            returnLabel: "← 홈으로 돌아가기"
+          });
+        }
+      });
+    });
+    if (headerBack) {
+      headerBack.addEventListener("click", () => showPage("home", { resetScroll: true }));
+    }
+    document.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const dest = btn.dataset.nav;
+        if (dest === "home" && currentPage === "steps") {
+          showPage("home", { resetScroll: true });
+          return;
+        }
+        showPage(dest, { clearReturn: dest === "home" });
+      });
+    });
+    safeRun("서류·CS", setupGuide, "guide-results");
+    safeRun("단계 안내", renderSteps, "steps");
+    safeRun("유치 사례", renderCases, "cases-content");
+    safeRun("실전 콘텐츠", renderFieldContent, "field-content");
+    safeRun("문의", renderHelp, "help-content");
+    safeRun("상담 초기화", resetConsult);
+    safeRun("키보드 보조", setupKeyboardGuard);
+    get("first-consult").addEventListener("click", () => safeRun("첫 상담", startConsult));
+    // 서비스 워커 등록 (HTTPS 또는 localhost에서만 실행)
+    function registerSW() {
+      const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || isLocal)) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    }
+    currentPage = "home";
+    registerSW();
+    try { history.replaceState({ corpNav: true, page: "home", options: {}, scroll: 0 }, ""); } catch (e) {}
+  </script>
+<script>
+  (function () {
+    var KEY = "corp-itda-notice-v2.21";
+    var pop = document.getElementById("notice-popup");
+    if (!pop) return;
+    var seen = false;
+    try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    if (!seen) pop.hidden = false;
+    pop.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-notice]") : null;
+      if (!t && e.target !== pop) return;
+      if (t && t.dataset.notice === "hide") { try { localStorage.setItem(KEY, "1"); } catch (err) {} }
+      pop.hidden = true;
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.hidden = true; });
+  })();
+  </script>
+</body>
+</html>
